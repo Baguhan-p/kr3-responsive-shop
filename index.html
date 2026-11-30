@@ -6,8 +6,10 @@
   <meta name="description" content="Учебный интернет-магазин: популярные товары, преимущества и форма заявки.">
   <title>Главная – Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
@@ -15,7 +17,7 @@
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html">Главная</a>
+            <a class="site-nav__link site-nav__link--active" aria-current="page" href="index.html">Главная</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="catalog.html">Каталог</a>
@@ -43,7 +45,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <h1 class="hero__title">Учебный интернет-магазин</h1>
       <p class="hero__text">Это стартовая страница учебного frontend-проекта. В дальнейшем на её основе будет разработан многостраничный сайт интернет-магазина или каталога услуг.</p>
@@ -69,7 +71,16 @@
 
       <div class="products-grid">
         <article class="product-card product-card--featured">
-          <img class="product-card__image" src="images/product-1.jpg" alt="Логотип Claude Pro">
+          <img
+            class="product-card__image"
+            src="images/product-1.jpg"
+            srcset="images/product-1.jpg 640w"
+            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            alt="Логотип Claude Pro"
+            width="640"
+            height="480"
+            loading="lazy"
+          >
           <h3 class="product-card__title">Подписка Claude Pro (1 мес.)</h3>
           <p class="product-card__description">Официальная подписка на нейросеть Claude Pro. Полный доступ к последним моделям AI без ограничений.</p>
           <p class="product-card__price">1 990 ₽</p>
@@ -77,7 +88,7 @@
         </article>
 
         <article class="product-card">
-          <img class="product-card__image" src="images/product-2.jpg" alt="Логотип Voicemod Pro">
+          <img class="product-card__image" src="images/product-2.jpg" alt="Логотип Voicemod Pro" width="640" height="480" loading="lazy">
           <h3 class="product-card__title">VOICEMOD PRO Навсегда 🎙️</h3>
           <p class="product-card__description">Пожизненная лицензия на лучший голосовой чейнджер. Мгновенная автовыдача ключа после оплаты.</p>
           <p class="product-card__price">2 490 ₽</p>
@@ -85,7 +96,7 @@
         </article>
 
         <article class="product-card">
-          <img class="product-card__image" src="images/product-3.jpg" alt="Коробка Windows 10/11">
+          <img class="product-card__image" src="images/product-3.jpg" alt="Коробка Windows 10/11" width="640" height="480" loading="lazy">
           <h3 class="product-card__title">Ключ Windows 10/11 Pro/Home</h3>
           <p class="product-card__description">Лицензионный ключ активации для всех версий Windows. ♻️ Автовыдача 24/7. Гарантия работы.</p>
           <p class="product-card__price">890 ₽</p>

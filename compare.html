@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Сравнение товаров – ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <style>
     .compare-table {
       width: 100%;
@@ -54,13 +55,10 @@
       padding: var(--space-xl);
       color: var(--color-muted);
     }
-    @media (max-width: 768px) {
-      .compare-table { display: block; overflow-x: auto; white-space: nowrap; }
-      .compare-table th { position: sticky; left: 0; z-index: 1; }
-    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
@@ -76,7 +74,7 @@
             <a class="site-nav__link" href="product.html?id=1">О товаре</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="compare.html">Сравнение (<span id="compare-count">0</span>)</a>
+            <a class="site-nav__link site-nav__link--active" aria-current="page" href="compare.html">Сравнение (<span id="compare-count">0</span>)</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
@@ -95,7 +93,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="section">
       <h1 class="section__title">Сравнение товаров</h1>
       <p class="section__text">Выберите товары для детального сопоставления характеристик.</p>

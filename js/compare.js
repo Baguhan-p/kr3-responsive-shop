@@ -36,7 +36,9 @@ function renderCompareTable(ids, container) {
   }
 
   let tableHTML = `
+    <div class="table-wrapper">
     <table class="compare-table">
+      <caption>Сравнение выбранных товаров</caption>
       <thead>
         <tr>
           <th>Характеристика</th>
@@ -92,6 +94,7 @@ function renderCompareTable(ids, container) {
         </tr>
       </tbody>
     </table>
+    </div>
   `;
 
   container.innerHTML = tableHTML;

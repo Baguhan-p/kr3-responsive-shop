@@ -1,0 +1,414 @@
+/* ===================================
+   Адаптивные стили для контрольной работы №3.
+   Подход: Mobile First.
+   Базовые стили рассчитаны на мобильный экран.
+   Расширения добавляются через min-width медиазапросы.
+   =================================== */
+
+/* ===================================
+   1. Базовые правила (mobile-first)
+   =================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Отступ под sticky-шапку при переходе по якорям */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+ /* ===================================
+   2. Контейнеры и секции
+   =================================== */
+.container,
+.main,
+.section,
+.hero,
+.discription__section,
+.aside-info,
+.catalog-layout,
+.breadcrumbs,
+.product-detail,
+.site-footer__inner,
+.site-footer__bottom,
+.site-header__inner {
+  /* На мобильных устройствах занимают всю ширину минус отступы */
+  width: 100%;
+  max-width: var(--container-width, 1100px); /* Центрируем и ограничиваем как в Word */
+  margin-inline: auto;
+}
+
+/* На мобилке даём отступы по бокам, чтобы текст не прилипал к краям */
+@media (max-width: 1116px) {
+  .container,
+  .main,
+  .section,
+  .hero,
+  .discription__section,
+  .aside-info,
+  .catalog-layout,
+  .breadcrumbs,
+  .product-detail,
+  .site-footer__inner,
+  .site-footer__bottom,
+  .site-header__inner {
+    width: calc(100% - 32px);
+  }
+}
+
+/* Задаем нормальные вертикальные отступы */
+.section,
+.hero,
+.discription__section,
+.aside-info {
+  padding-block: var(--space-lg, 24px);
+  padding-inline: var(--space-lg, 24px); /* Возвращаем отступы по бокам */
+  margin-block: 0;
+}
+
+/* Убираем лишние отступы у хедера и футера, чтобы не было пустот */
+.site-header__inner {
+  padding-block: var(--space-md, 16px);
+}
+
+.site-footer__inner {
+  padding-block: var(--space-xl, 32px) var(--space-lg, 24px);
+}
+
+.site-footer__bottom {
+  padding-block: var(--space-md, 16px);
+}
+
+.breadcrumbs {
+  margin-block: var(--space-md, 16px);
+}
+
+
+/* ===================================
+   3. Шапка и навигация
+   =================================== */
+/* На мобильном sticky отключаем, чтобы не мешал */
+.site-header {
+  position: static;
+}
+
+.site-header__inner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-md, 16px);
+}
+
+.site-header__logo {
+  text-align: center;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm, 8px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .site-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-header__logo {
+    text-align: left;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm, 8px);
+  }
+
+  .site-nav__link {
+    padding: var(--space-xs, 4px) var(--space-sm, 8px);
+    text-align: left;
+  }
+}
+
+/* ===================================
+   5. Сетка карточек товаров
+   =================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md, 16px);
+}
+
+@media (min-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg, 24px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ===================================
+   6. Каталог и боковой фильтр
+   =================================== */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "filters"
+    "products";
+  gap: var(--space-lg, 24px);
+}
+
+.catalog-filters {
+  grid-area: filters;
+  position: static;
+}
+
+.catalog-products {
+  grid-area: products;
+}
+
+@media (min-width: 768px) {
+  .catalog-layout {
+    grid-template-columns: 260px 1fr;
+    grid-template-areas: "filters products";
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    z-index: 10;
+  }
+}
+
+/* ===================================
+   7. Форма заявки
+   =================================== */
+.order-form {
+  display: grid;
+  gap: var(--space-md, 16px);
+}
+
+.order-form__field {
+  display: grid;
+  gap: var(--space-xs, 4px);
+  margin-bottom: 0;
+}
+
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px; /* против автозума на iOS */
+}
+
+.order-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm, 8px);
+}
+
+.order-form__actions .button {
+  width: 100%;
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__field--wide,
+  .order-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .order-form__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .order-form__actions .button {
+    width: auto;
+  }
+}
+
+/* ===================================
+   8. Таблицы
+   =================================== */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-block: var(--space-md, 16px);
+}
+
+.product-table,
+.compare-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.product-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: var(--space-sm, 8px);
+}
+
+.product-table th,
+.product-table td,
+.compare-table th,
+.compare-table td {
+  padding: var(--space-sm, 8px) var(--space-md, 16px);
+  border-bottom: 1px solid var(--color-border, #ddd);
+  vertical-align: top;
+}
+
+.product-table th[scope="col"],
+.product-table th[scope="row"] {
+  background-color: var(--color-surface, #f7f7f7);
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  /* На планшете и выше таблица сравнения уже влезает */
+  .compare-table {
+    min-width: 0;
+  }
+}
+
+/* ===================================
+   9. Подвал
+   =================================== */
+.site-footer__inner {
+  grid-template-columns: 1fr;
+  gap: var(--space-lg, 24px);
+}
+
+.site-footer__bottom {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs, 4px);
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-xl, 32px);
+  }
+
+  .site-footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ===================================
+   10. Модальное окно
+   =================================== */
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: var(--space-lg, 24px);
+}
+
+@media (min-width: 768px) {
+  .order-dialog {
+    width: min(100% - 64px, 560px);
+    padding: var(--space-xl, 32px);
+  }
+}
+
+/* ===================================
+   11. Страница товара
+   =================================== */
+.product-detail__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg, 24px);
+}
+
+@media (min-width: 768px) {
+  .product-detail__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl, 32px);
+  }
+}
+
+/* ===================================
+   12. Skip-link (a11y)
+   =================================== */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 1000;
+  padding: 8px 12px;
+  color: #ffffff;
+  background-color: #111111;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+/* ===================================
+   13. Глобальный видимый фокус
+   =================================== */
+:focus-visible {
+  outline: 3px solid var(--color-primary, #0057b8);
+  outline-offset: 3px;
+}

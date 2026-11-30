@@ -29,6 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (pShortDesc) pShortDesc.textContent = product.short;
   if (pFullDesc)  pFullDesc.textContent = product.full;
   if (pSeller)    pSeller.innerHTML = 'Продавец: <strong>' + product.seller + '</strong>';
+  const pSpecSeller = document.getElementById('p-spec-seller');
+  const pSpecPrice  = document.getElementById('p-spec-price');
+  if (pSpecSeller) pSpecSeller.textContent = product.seller;
+  if (pSpecPrice)  pSpecPrice.textContent  = product.price;
 
   if (pFeatures) {
     product.features.forEach(f => {
