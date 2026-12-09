@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Каталог товаров учебного интернет-магазина.">
   <title>Каталог товаров – Учебный интернет-магазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -12,9 +15,20 @@
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
+      <div class="site-header__top">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__logo-badge" aria-hidden="true">SP</span>
+          <span>ShopProject</span>
+        </a>
+        <div class="site-header__controls">
+          <div id="react-header-actions"></div>
+          <button class="site-header__menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
 
-      <nav class="site-nav" aria-label="Основная навигация">
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html">Главная</a>
@@ -23,22 +37,7 @@
             <a class="site-nav__link site-nav__link--active" aria-current="page" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="product.html?id=1">О товаре</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="compare.html">Сравнение (<span id="compare-count">0</span>)</a>
-          </li>
-          <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
         </ul>
       </nav>
@@ -48,7 +47,7 @@
   <main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Каталог</span>
+      <span class="breadcrumbs__current" aria-current="page">Каталог</span>
     </nav>
 
     <section class="section">
@@ -107,157 +106,197 @@
 
       <section class="catalog-products">
         <h2 class="catalog-products__title">Список товаров</h2>
+        <div id="react-catalog-toolbar"></div>
 
         <div class="products-grid" id="products-container">
           
           <!-- Товар 1: Популярное + Нейросети -->
           <article class="product-card" data-id="1" data-category="popular,ai" data-price="1990">
-            <img class="product-card__image" src="images/product-1.jpg" alt="Логотип Claude Pro" width="640" height="480" loading="lazy">
+            <img
+              class="product-card__image"
+              src="images/product-1-640.jpg"
+              srcset="images/product-1-480.jpg 480w,
+                      images/product-1-640.jpg 640w,
+                      images/product-1-960.jpg 960w"
+              sizes="(max-width: 639px) 100vw,
+                     (max-width: 1023px) 50vw,
+                     25vw"
+              alt="Подписка на нейросеть Claude Pro на 1 месяц"
+              width="640"
+              height="480"
+              loading="lazy"
+            >
             <h3 class="product-card__title">Подписка Claude Pro (1 мес.)</h3>
             <p class="product-card__description">Официальная подписка на нейросеть Claude Pro. Полный доступ к последним моделям AI.</p>
             
             <p class="product-card__price">1 990 ₽</p>
             <div class="product-actions">
-              <a class="button button--primary product-card__button" href="product.html?id=1">Подробнее</a>
+              <div data-react-card-actions="1"></div>
+              <a class="button button--secondary product-card__button" href="product.html?id=1">Подробнее</a>
               <button class="button button--secondary compare-btn" type="button" data-compare-id="1">Сравнить</button>
             </div>
           </article>
 
           <!-- Товар 2: Популярное -->
           <article class="product-card" data-id="2" data-category="popular" data-price="2490">
-            <img class="product-card__image" src="images/product-2.jpg" alt="Логотип Voicemod Pro" width="640" height="480" loading="lazy">
+            <img class="product-card__image" src="images/product-2.jpg" alt="Пожизненная лицензия голосового чейнджера Voicemod Pro" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">VOICEMOD PRO Навсегда 🎙️</h3>
             <p class="product-card__description">Пожизненная лицензия на голосовой чейнджер. Мгновенная автовыдача ключа.</p>
             <p class="product-card__price">2 490 ₽</p>
             <div class="product-actions">
-              <a class="button button--primary product-card__button" href="product.html?id=2">Подробнее</a>
+              <div data-react-card-actions="2"></div>
+              <a class="button button--secondary product-card__button" href="product.html?id=2">Подробнее</a>
               <button class="button button--secondary compare-btn" type="button" data-compare-id="2">Сравнить</button>
             </div>
           </article>
 
           <!-- Товар 3: Популярное -->
           <article class="product-card" data-id="3" data-category="popular" data-price="890">
-            <img class="product-card__image" src="images/product-3.jpg" alt="Коробка Windows 10/11" width="640" height="480" loading="lazy">
+            <img class="product-card__image" src="images/product-3.jpg" alt="Лицензионный ключ активации Windows 10 и 11" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">Ключ Windows 10/11 Pro/Home</h3>
             <p class="product-card__description">Лицензионный ключ активации. ♻️ Автовыдача 24/7. Гарантия работы.</p>
             <p class="product-card__price">890 ₽</p>
             <div class="product-actions">
-              <a class="button button--primary product-card__button" href="product.html?id=3">Подробнее</a>
+              <div data-react-card-actions="3"></div>
+              <a class="button button--secondary product-card__button" href="product.html?id=3">Подробнее</a>
               <button class="button button--secondary compare-btn" type="button" data-compare-id="3">Сравнить</button>
             </div>
           </article>
 
           <!-- Товар 4: Новинка + Игры -->
           <article class="product-card" data-id="4" data-category="new,games" data-price="1490">
-            <img class="product-card__image" src="images/product-4.jpg" alt="Discord Nitro" width="640" height="480" loading="lazy">
+            <img class="product-card__image" src="images/product-4.jpg" alt="Подписка Discord Nitro Full и 2 буста сервера" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">🌟 NITRO FULL + BOOSTS 🌟</h3>
             <p class="product-card__description">Discord Nitro на 1 месяц, 2 буста сервера и 5 эксклюзивных украшений профиля.</p>
             <p class="product-card__price">1 490 ₽</p>
             <div class="product-actions">
-              <a class="button button--primary product-card__button" href="product.html?id=4">Подробнее</a>
+              <div data-react-card-actions="4"></div>
+              <a class="button button--secondary product-card__button" href="product.html?id=4">Подробнее</a>
               <button class="button button--secondary compare-btn" type="button" data-compare-id="4">Сравнить</button>
             </div>
           </article>
 
           <!-- Товар 5: Игры -->
           <article class="product-card" data-id="5" data-category="games" data-price="3200">
-            <img class="product-card__image" src="images/product-5.jpg" alt="PUBG Mobile Elite Pass" width="640" height="480" loading="lazy">
+            <img class="product-card__image" src="images/product-5.jpg" alt="Боевой пропуск Elite Pass 100 уровня для PUBG Mobile" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">Elite Pass lvl 100 (PUBG)</h3>
             <p class="product-card__description">Прокачка пропуска до 100 уровня по вашему ID. Включает покупку 720 UC для старта.</p>
             <p class="product-card__price">3 200 ₽</p>
             <div class="product-actions">
-            <a class="button button--primary product-card__button" href="product.html?id=5">Подробнее</a>
-            <button class="button button--secondary compare-btn" type="button" data-compare-id="5">Сравнить</button>
+              <div data-react-card-actions="5"></div>
+              <a class="button button--secondary product-card__button" href="product.html?id=5">Подробнее</a>
+              <button class="button button--secondary compare-btn" type="button" data-compare-id="5">Сравнить</button>
             </div>
           </article>
 
           <!-- Товар 6: Новинка + Нейросети -->
           <article class="product-card" data-id="6" data-category="new,ai" data-price="1100">
-            <img class="product-card__image" src="images/product-6.jpg" alt="Suno AI Logo" width="640" height="480" loading="lazy">
+            <img class="product-card__image" src="images/product-6.jpg" alt="Подписка на музыкальный генератор Suno AI Pro" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">⚡️ SUNO AI PRO ⚡️</h3>
             <p class="product-card__description">Доступ к генератору музыки Suno AI на 1 месяц. Без входа в ваш аккаунт, безопасная выдача.</p>
             <p class="product-card__price">1 100 ₽</p>
             <div class="product-actions">
-            <a class="button button--primary product-card__button" href="product.html?id=6">Подробнее</a>
-            <button class="button button--secondary compare-btn" type="button" data-compare-id="6">Сравнить</button>
+              <div data-react-card-actions="6"></div>
+              <a class="button button--secondary product-card__button" href="product.html?id=6">Подробнее</a>
+              <button class="button button--secondary compare-btn" type="button" data-compare-id="6">Сравнить</button>
             </div>
           </article>
 
           <!-- Товар 7: Игры -->
           <article class="product-card" data-id="7" data-category="games" data-price="450">
-            <img class="product-card__image" src="images/product-7.jpg" alt="Brawl Stars Pass" width="640" height="480" loading="lazy">
+            <img class="product-card__image" src="images/product-7.jpg" alt="Сезонный пропуск Brawl Pass Plus для Brawl Stars" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">☑️ BRAWL PASS PLUS ☑️</h3>
             <p class="product-card__description">Активация нового Бравл Пасса Плюс за минуту. Все награды сезона доступны сразу.</p>
             <p class="product-card__price">450 ₽</p>
             <div class="product-actions">
-            <a class="button button--primary product-card__button" href="product.html?id=7">Подробнее</a>
-            <button class="button button--secondary compare-btn" type="button" data-compare-id="7">Сравнить</button>
-          </div>
+              <div data-react-card-actions="7"></div>
+              <a class="button button--secondary product-card__button" href="product.html?id=7">Подробнее</a>
+              <button class="button button--secondary compare-btn" type="button" data-compare-id="7">Сравнить</button>
+            </div>
           </article>
 
           <!-- Товар 8: Новинка + Нейросети -->
           <article class="product-card" data-id="8" data-category="new,ai" data-price="2990">
-            <img class="product-card__image" src="images/product-8.jpg" alt="ChatGPT Plus Key" width="640" height="480" loading="lazy">
+            <img class="product-card__image" src="images/product-8.jpg" alt="Подписка ChatGPT Plus с доступом к GPT-4o и Codex" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">☪️ ЧатГПТ Plus K12 | CODEX 🔑</h3>
             <p class="product-card__description">Личный доступ к GPT-4o и Codex. Лицензия действует до конца 2028 года.</p>
             <p class="product-card__price">2 990 ₽</p>
             <div class="product-actions">
-            <a class="button button--primary product-card__button" href="product.html?id=8">Подробнее</a>
-            <button class="button button--secondary compare-btn" type="button" data-compare-id="8">Сравнить</button>
-          </div>
+              <div data-react-card-actions="8"></div>
+              <a class="button button--secondary product-card__button" href="product.html?id=8">Подробнее</a>
+              <button class="button button--secondary compare-btn" type="button" data-compare-id="8">Сравнить</button>
+            </div>
           </article>
 
         </div>
         
-        <div id="no-results-msg" hidden style="text-align:center; padding: var(--space-xl); color: var(--color-muted); grid-column: 1 / -1;">
+        <div id="no-results-msg" role="status" aria-live="polite" hidden style="text-align:center; padding: var(--space-xl); color: var(--color-muted); grid-column: 1 / -1;">
           По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
         </div>
       </section>
     </section>
     <button class="scroll-top-btn" id="scroll-top-btn" type="button" aria-label="Прокрутить страницу вверх" title="Наверх">
-      ↑
+      <span aria-hidden="true">↑</span>
     </button>
   </main>
 
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
       <div class="site-footer__column">
-        <h3 class="site-footer__title">ShopProject</h3>
-        <p class="site-footer__text">Учебный интернет-магазин цифровых товаров и подписок.</p>
+        <a class="site-footer__brand" href="index.html">
+          <span class="site-header__logo-badge" aria-hidden="true">SP</span>
+          <span>ShopProject</span>
+        </a>
+        <p class="site-footer__text">Цифровые товары, AI-подписки, лицензионные ключи и игровые пропуски с мгновенной автовыдачей.</p>
+        <div class="site-footer__badges">
+          <span class="site-footer__badge">Автовыдача 24/7</span>
+          <span class="site-footer__badge">Гарантия</span>
+        </div>
       </div>
+
       <div class="site-footer__column">
-        <h3 class="site-footer__title">Контакты</h3>
+        <h3 class="site-footer__title">Навигация</h3>
         <ul class="site-footer__list">
-          <li>📞 +7 (900) 000-00-00</li>
-          <li>✉️ info@shopproject.ru</li>
-          <li>📍 г. Москва, ул. Учебная, д. 1</li>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог товаров</a></li>
+          <li><a href="compare.html">Сравнение товаров</a></li>
+          <li><a href="contacts.html">Контакты и поддержка</a></li>
         </ul>
       </div>
+
       <div class="site-footer__column">
-        <h3 class="site-footer__title">Режим работы</h3>
+        <h3 class="site-footer__title">Разделы</h3>
         <ul class="site-footer__list">
-          <li>Пн–Пт: 9:00 – 20:00</li>
-          <li>Сб–Вс: 10:00 – 18:00</li>
-          <li>Автовыдача: 24/7</li>
-        </ul>
-      </div>
-      <div class="site-footer__column">
-        <h3 class="site-footer__title">Информация</h3>
-        <ul class="site-footer__list">
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="contacts.html">Обратная связь</a></li>
+          <li><a href="index.html#popular">Популярные товары</a></li>
           <li><a href="index.html#advantages">Преимущества</a></li>
+          <li><a href="index.html#reviews">Отзывы клиентов</a></li>
+          <li><a href="index.html#faq">Частые вопросы (FAQ)</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__column">
+        <h3 class="site-footer__title">Связь и режим</h3>
+        <ul class="site-footer__list">
+          <li><a href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
+          <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li>Поддержка: 09:00 – 22:00 МСК</li>
+          <li>Автовыдача ключей: 24/7</li>
         </ul>
       </div>
     </div>
+
     <div class="site-footer__bottom">
-      <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <p class="site-footer__copy">&copy; 2026 ShopProject. Все права защищены.</p>
+      <p class="site-footer__copy">Дисциплина: Фронтенд и бэкенд разработка</p>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin defer></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin defer></script>
+  <script src="js/data.js" defer></script>
   <script src="js/db.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/catalog.js" defer></script>
+  <script src="js/react-app.js" defer></script>
 </body>
 </html>

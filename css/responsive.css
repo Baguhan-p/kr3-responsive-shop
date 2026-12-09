@@ -33,7 +33,7 @@ body {
   scroll-margin-top: 96px;
 }
 
- /* ===================================
+/* ===================================
    2. Контейнеры и секции
    =================================== */
 .container,
@@ -48,43 +48,29 @@ body {
 .site-footer__inner,
 .site-footer__bottom,
 .site-header__inner {
-  /* На мобильных устройствах занимают всю ширину минус отступы */
-  width: 100%;
-  max-width: var(--container-width, 1100px); /* Центрируем и ограничиваем как в Word */
+  width: min(100% - 32px, var(--container-width, 1180px));
   margin-inline: auto;
 }
 
-/* На мобилке даём отступы по бокам, чтобы текст не прилипал к краям */
-@media (max-width: 1116px) {
-  .container,
-  .main,
-  .section,
-  .hero,
-  .discription__section,
-  .aside-info,
-  .catalog-layout,
-  .breadcrumbs,
-  .product-detail,
-  .site-footer__inner,
-  .site-footer__bottom,
-  .site-header__inner {
-    width: calc(100% - 32px);
-  }
+.section,
+.hero,
+.discription__section,
+.aside-info,
+.product-detail,
+.catalog-layout {
+  margin-block: var(--space-lg, 24px);
 }
 
-/* Задаем нормальные вертикальные отступы */
 .section,
 .hero,
 .discription__section,
 .aside-info {
-  padding-block: var(--space-lg, 24px);
-  padding-inline: var(--space-lg, 24px); /* Возвращаем отступы по бокам */
-  margin-block: 0;
+  padding-block: clamp(20px, 4vw, 40px);
+  padding-inline: clamp(16px, 3vw, 28px);
 }
 
-/* Убираем лишние отступы у хедера и футера, чтобы не было пустот */
 .site-header__inner {
-  padding-block: var(--space-md, 16px);
+  padding-block: 12px;
 }
 
 .site-footer__inner {
@@ -99,68 +85,238 @@ body {
   margin-block: var(--space-md, 16px);
 }
 
-
 /* ===================================
-   3. Шапка и навигация
+   3. Шапка, бургер-меню и навигация
    =================================== */
-/* На мобильном sticky отключаем, чтобы не мешал */
 .site-header {
-  position: static;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .site-header__inner {
+  display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-md, 16px);
+  gap: 12px;
+}
+
+.site-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
 }
 
 .site-header__logo {
-  text-align: center;
+  font-size: 1rem;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.site-header__logo span:last-child {
+  display: none;
+}
+
+.site-header__logo-badge {
+  width: 32px;
+  height: 32px;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 410px) {
+  .site-header__logo span:last-child {
+    display: inline;
+  }
+}
+
+.site-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.site-header__actions {
+  gap: 5px;
+}
+
+.header-pill-btn {
+  padding: 5px 7px;
+  min-height: 36px;
+  gap: 4px;
+  font-size: 0.84rem;
+}
+
+.site-header__menu-btn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+  .site-header__logo {
+    font-size: 1.2rem;
+    gap: 10px;
+  }
+
+  .site-header__logo-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+
+  .header-pill-btn {
+    padding: 8px 12px;
+    min-height: 40px;
+    gap: 6px;
+  }
+
+  .site-header__menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.site-nav {
+  display: none;
+}
+
+.site-nav--open {
+  display: block;
 }
 
 .site-nav__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm, 8px);
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 0 4px;
   margin: 0;
   list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.site-nav__item {
+  width: 100%;
+  min-width: 0;
 }
 
 .site-nav__link {
-  display: block;
-  padding: 12px 16px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
 }
 
-@media (min-width: 768px) {
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 999;
-  }
+.site-nav__link--active {
+  border-color: transparent;
+}
 
+.header-pill-btn__label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .header-pill-btn__label {
+    display: inline;
+  }
+}
+
+@media (min-width: 900px) {
   .site-header__inner {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
 
-  .site-header__logo {
-    text-align: left;
+  .site-header__top {
+    display: contents;
+  }
+
+  .site-header__menu-btn {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
   }
 
   .site-nav__list {
+    display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--space-sm, 8px);
+    gap: 4px;
+    padding: 0;
+    border-top: none;
+  }
+
+  .site-nav__item {
+    width: auto;
   }
 
   .site-nav__link {
-    padding: var(--space-xs, 4px) var(--space-sm, 8px);
-    text-align: left;
+    width: auto;
+    padding: 8px 14px;
+    min-height: auto;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .site-nav__link--active {
+    background: var(--gradient-primary);
+  }
+}
+
+/* ===================================
+   4. Hero-блок
+   =================================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg, 24px);
+  align-items: center;
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-md, 16px);
+  min-width: 0;
+}
+
+.hero__title {
+  font-size: clamp(28px, 6vw, 48px);
+  line-height: 1.12;
+  margin: 0;
+}
+
+.hero__media {
+  margin: 0;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-inline: auto;
+  border-radius: var(--radius-md, 14px);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 500px);
   }
 }
 
@@ -173,7 +329,24 @@ body {
   gap: var(--space-md, 16px);
 }
 
-@media (min-width: 768px) {
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+.product-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm, 8px);
+}
+
+@media (min-width: 640px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-lg, 24px);
@@ -186,14 +359,14 @@ body {
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .products-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 /* ===================================
-   6. Каталог и боковой фильтр
+   6. Каталог, React-панель и боковой фильтр
    =================================== */
 .catalog-layout {
   display: grid;
@@ -207,21 +380,44 @@ body {
 .catalog-filters {
   grid-area: filters;
   position: static;
+  order: -1;
 }
 
 .catalog-products {
   grid-area: products;
+  min-width: 0;
+}
+
+.filters-form__input {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.filters-form .button {
+  width: 100%;
+  min-height: 44px;
 }
 
 @media (min-width: 768px) {
+  .catalog-toolbar__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px auto;
+    gap: 12px;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
   .catalog-layout {
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 280px minmax(0, 1fr);
     grid-template-areas: "filters products";
+    align-items: start;
   }
 
   .catalog-filters {
     position: sticky;
-    top: 96px;
+    top: 88px;
+    order: initial;
     align-self: start;
     z-index: 10;
   }
@@ -232,13 +428,15 @@ body {
    =================================== */
 .order-form {
   display: grid;
+  grid-template-columns: 1fr;
   gap: var(--space-md, 16px);
 }
 
 .order-form__field {
   display: grid;
-  gap: var(--space-xs, 4px);
+  gap: 6px;
   margin-bottom: 0;
+  min-width: 0;
 }
 
 .order-form__input,
@@ -246,13 +444,20 @@ body {
 .order-form__textarea {
   width: 100%;
   min-height: 44px;
-  font-size: 16px; /* против автозума на iOS */
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.order-form__textarea {
+  min-height: 110px;
+  resize: vertical;
 }
 
 .order-form__actions {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm, 8px);
+  gap: 8px;
 }
 
 .order-form__actions .button {
@@ -284,6 +489,7 @@ body {
    8. Таблицы
    =================================== */
 .table-wrapper {
+  width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin-block: var(--space-md, 16px);
@@ -296,30 +502,24 @@ body {
   border-collapse: collapse;
 }
 
-.product-table caption {
+.product-table caption,
+.compare-table caption {
   caption-side: top;
   text-align: left;
   font-weight: 700;
-  padding-bottom: var(--space-sm, 8px);
+  padding-bottom: 8px;
 }
 
 .product-table th,
 .product-table td,
 .compare-table th,
 .compare-table td {
-  padding: var(--space-sm, 8px) var(--space-md, 16px);
-  border-bottom: 1px solid var(--color-border, #ddd);
+  padding: 12px;
+  text-align: left;
   vertical-align: top;
 }
 
-.product-table th[scope="col"],
-.product-table th[scope="row"] {
-  background-color: var(--color-surface, #f7f7f7);
-  text-align: left;
-}
-
 @media (min-width: 768px) {
-  /* На планшете и выше таблица сравнения уже влезает */
   .compare-table {
     min-width: 0;
   }
@@ -336,7 +536,7 @@ body {
 .site-footer__bottom {
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-xs, 4px);
+  gap: 6px;
 }
 
 @media (min-width: 768px) {
@@ -362,6 +562,28 @@ body {
   padding: var(--space-lg, 24px);
 }
 
+.order-dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.order-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm, 8px);
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 @media (min-width: 768px) {
   .order-dialog {
     width: min(100% - 64px, 560px);
@@ -370,7 +592,22 @@ body {
 }
 
 /* ===================================
-   11. Страница товара
+   11. Фиксированная кнопка «Наверх»
+   =================================== */
+.scroll-top-btn {
+  right: 16px;
+  bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  .scroll-top-btn {
+    right: 32px;
+    bottom: 32px;
+  }
+}
+
+/* ===================================
+   12. Страница товара и отзывы
    =================================== */
 .product-detail__grid {
   display: grid;
@@ -378,25 +615,43 @@ body {
   gap: var(--space-lg, 24px);
 }
 
+.product-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 16px);
+  min-width: 0;
+}
+
+.reviews-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .reviews-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
 @media (min-width: 768px) {
   .product-detail__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-xl, 32px);
   }
 }
 
 /* ===================================
-   12. Skip-link (a11y)
+   13. Skip-link (a11y)
    =================================== */
 .skip-link {
   position: absolute;
   left: 16px;
   top: -100px;
-  z-index: 1000;
-  padding: 8px 12px;
+  z-index: 1500;
+  padding: 10px 14px;
   color: #ffffff;
-  background-color: #111111;
-  border-radius: 6px;
+  background: var(--gradient-primary, #2563eb);
+  border-radius: 8px;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -406,9 +661,9 @@ body {
 }
 
 /* ===================================
-   13. Глобальный видимый фокус
+   14. Глобальный видимый фокус
    =================================== */
 :focus-visible {
-  outline: 3px solid var(--color-primary, #0057b8);
+  outline: 3px solid #60a5fa;
   outline-offset: 3px;
 }

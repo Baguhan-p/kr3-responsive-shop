@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Учебный интернет-магазин: популярные товары, преимущества и форма заявки.">
   <title>Главная – Учебный интернет-магазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -12,9 +15,20 @@
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
+      <div class="site-header__top">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__logo-badge" aria-hidden="true">SP</span>
+          <span>ShopProject</span>
+        </a>
+        <div class="site-header__controls">
+          <div id="react-header-actions"></div>
+          <button class="site-header__menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
 
-      <nav class="site-nav" aria-label="Основная навигация">
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
             <a class="site-nav__link site-nav__link--active" aria-current="page" href="index.html">Главная</a>
@@ -23,22 +37,7 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="product.html?id=1">О товаре</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="compare.html">Сравнение (<span id="compare-count">0</span>)</a>
-          </li>
-          <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
         </ul>
       </nav>
@@ -47,8 +46,26 @@
 
   <main id="main">
     <section class="hero">
-      <h1 class="hero__title">Учебный интернет-магазин</h1>
-      <p class="hero__text">Это стартовая страница учебного frontend-проекта. В дальнейшем на её основе будет разработан многостраничный сайт интернет-магазина или каталога услуг.</p>
+      <div class="hero__content">
+        <span class="hero__badge">⚡ Мгновенная автовыдача 24/7</span>
+        <h1 class="hero__title">Учебный интернет-магазин</h1>
+        <p class="hero__text">Цифровые товары, подписки на нейросети, игровые пропуски и лицензионные ключи с моментальной доставкой и гарантией.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+          <a class="button button--secondary" href="#popular">Популярные товары</a>
+        </div>
+      </div>
+      <picture class="hero__media">
+        <source media="(min-width: 1200px)" srcset="images/hero-desktop.jpg">
+        <source media="(min-width: 768px)" srcset="images/hero-tablet.jpg">
+        <img
+          class="hero__image"
+          src="images/hero-mobile.jpg"
+          alt="Витрина цифровых товаров и подписок ShopProject"
+          width="640"
+          height="360"
+        >
+      </picture>
     </section>
 
     <section class="discription__section">
@@ -73,10 +90,14 @@
         <article class="product-card product-card--featured">
           <img
             class="product-card__image"
-            src="images/product-1.jpg"
-            srcset="images/product-1.jpg 640w"
-            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-            alt="Логотип Claude Pro"
+            src="images/product-1-640.jpg"
+            srcset="images/product-1-480.jpg 480w,
+                    images/product-1-640.jpg 640w,
+                    images/product-1-960.jpg 960w"
+            sizes="(max-width: 639px) 100vw,
+                   (max-width: 1023px) 50vw,
+                   33vw"
+            alt="Подписка на нейросеть Claude Pro на 1 месяц"
             width="640"
             height="480"
             loading="lazy"
@@ -84,23 +105,32 @@
           <h3 class="product-card__title">Подписка Claude Pro (1 мес.)</h3>
           <p class="product-card__description">Официальная подписка на нейросеть Claude Pro. Полный доступ к последним моделям AI без ограничений.</p>
           <p class="product-card__price">1 990 ₽</p>
-          <a class="button button--primary product-card__button" href="product.html?id=1">Подробнее</a>
+          <div class="product-actions">
+            <div data-react-card-actions="1"></div>
+            <a class="button button--secondary product-card__button" href="product.html?id=1">Подробнее</a>
+          </div>
         </article>
 
         <article class="product-card">
-          <img class="product-card__image" src="images/product-2.jpg" alt="Логотип Voicemod Pro" width="640" height="480" loading="lazy">
+          <img class="product-card__image" src="images/product-2.jpg" alt="Пожизненная лицензия голосового чейнджера Voicemod Pro" width="640" height="480" loading="lazy">
           <h3 class="product-card__title">VOICEMOD PRO Навсегда 🎙️</h3>
           <p class="product-card__description">Пожизненная лицензия на лучший голосовой чейнджер. Мгновенная автовыдача ключа после оплаты.</p>
           <p class="product-card__price">2 490 ₽</p>
-          <a class="button button--primary product-card__button" href="product.html?id=2">Подробнее</a>
+          <div class="product-actions">
+            <div data-react-card-actions="2"></div>
+            <a class="button button--secondary product-card__button" href="product.html?id=2">Подробнее</a>
+          </div>
         </article>
 
         <article class="product-card">
-          <img class="product-card__image" src="images/product-3.jpg" alt="Коробка Windows 10/11" width="640" height="480" loading="lazy">
+          <img class="product-card__image" src="images/product-3.jpg" alt="Лицензионный ключ активации Windows 10 и 11" width="640" height="480" loading="lazy">
           <h3 class="product-card__title">Ключ Windows 10/11 Pro/Home</h3>
           <p class="product-card__description">Лицензионный ключ активации для всех версий Windows. ♻️ Автовыдача 24/7. Гарантия работы.</p>
           <p class="product-card__price">890 ₽</p>
-          <a class="button button--primary product-card__button" href="product.html?id=3">Подробнее</a>
+          <div class="product-actions">
+            <div data-react-card-actions="3"></div>
+            <a class="button button--secondary product-card__button" href="product.html?id=3">Подробнее</a>
+          </div>
         </article>
       </div>
     </section>
@@ -111,8 +141,8 @@
     </aside>
 
     <section class="section">
-      <h2 class="section__title">Оформить заявку</h2>
-      <p class="section__text">Заполните форму — мы свяжемся с вами в ближайшее время.</p>
+      <h2 class="section__title">Индивидуальный заказ или помощь</h2>
+      <p class="section__text">Нужна активация подписки на ваш аккаунт, прокачка по игровому ID или консультация по ключу? Оставьте заявку — ответим за 5 минут.</p>
       <button type="button" class="button button--primary" id="open-order-dialog">Оформить заявку</button>
     </section>
       <!-- Блок с отзывами -->
@@ -140,7 +170,7 @@
 
     <!-- Фиксированная кнопка прокрутки вверх -->
     <button class="scroll-top-btn" id="scroll-top-btn" type="button" aria-label="Прокрутить страницу вверх" title="Наверх">
-      ↑
+      <span aria-hidden="true">↑</span>
     </button>
 
     <!-- Блок FAQ -->
@@ -191,99 +221,111 @@
     </section>
   </main>
 
-   <footer class="site-footer" id="contacts">
+  <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
       <div class="site-footer__column">
-        <h3 class="site-footer__title">ShopProject</h3>
-        <p class="site-footer__text">Учебный интернет-магазин цифровых товаров и подписок.</p>
+        <a class="site-footer__brand" href="index.html">
+          <span class="site-header__logo-badge" aria-hidden="true">SP</span>
+          <span>ShopProject</span>
+        </a>
+        <p class="site-footer__text">Цифровые товары, AI-подписки, лицензионные ключи и игровые пропуски с мгновенной автовыдачей.</p>
+        <div class="site-footer__badges">
+          <span class="site-footer__badge">Автовыдача 24/7</span>
+          <span class="site-footer__badge">Гарантия</span>
+        </div>
       </div>
 
       <div class="site-footer__column">
-        <h3 class="site-footer__title">Контакты</h3>
+        <h3 class="site-footer__title">Навигация</h3>
         <ul class="site-footer__list">
-          <li>📞 +7 (900) 000-00-00</li>
-          <li>✉️ info@shopproject.ru</li>
-          <li>📍 г. Москва, ул. Учебная, д. 1</li>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог товаров</a></li>
+          <li><a href="compare.html">Сравнение товаров</a></li>
+          <li><a href="contacts.html">Контакты и поддержка</a></li>
         </ul>
       </div>
 
       <div class="site-footer__column">
-        <h3 class="site-footer__title">Режим работы</h3>
+        <h3 class="site-footer__title">Разделы</h3>
         <ul class="site-footer__list">
-          <li>Пн–Пт: 9:00 – 20:00</li>
-          <li>Сб–Вс: 10:00 – 18:00</li>
-          <li>Автовыдача: 24/7</li>
-        </ul>
-      </div>
-
-      <div class="site-footer__column">
-        <h3 class="site-footer__title">Информация</h3>
-        <ul class="site-footer__list">
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="contacts.html">Обратная связь</a></li>
+          <li><a href="index.html#popular">Популярные товары</a></li>
           <li><a href="index.html#advantages">Преимущества</a></li>
+          <li><a href="index.html#reviews">Отзывы клиентов</a></li>
+          <li><a href="index.html#faq">Частые вопросы (FAQ)</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__column">
+        <h3 class="site-footer__title">Связь и режим</h3>
+        <ul class="site-footer__list">
+          <li><a href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
+          <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li>Поддержка: 09:00 – 22:00 МСК</li>
+          <li>Автовыдача ключей: 24/7</li>
         </ul>
       </div>
     </div>
 
     <div class="site-footer__bottom">
-      <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <p class="site-footer__copy">&copy; 2026 ShopProject. Все права защищены.</p>
+      <p class="site-footer__copy">Дисциплина: Фронтенд и бэкенд разработка</p>
     </div>
   </footer>
 
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-    <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+    <div class="order-dialog__header">
+      <h2 class="order-dialog__title" id="order-dialog-title">Оформление цифрового заказа</h2>
+      <button type="button" class="order-dialog__close" data-dialog-close aria-label="Закрыть модальное окно">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
 
     <form class="order-form" id="order-form" novalidate>
 
       <div class="order-form__field">
-        <label class="order-form__label" for="order-name">Имя</label>
-        <input class="order-form__input" type="text" id="order-name" name="name"
-              placeholder="Введите ваше имя" required minlength="2">
-        <small class="order-form__hint">Укажите ваше имя</small>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-email">E-mail</label>
+        <label class="order-form__label" for="order-email">E-mail для доставки</label>
         <input class="order-form__input" type="email" id="order-email" name="email"
               placeholder="example@mail.ru" required>
+        <small class="order-form__hint">Сюда придёт ключ или инструкция по активации</small>
       </div>
 
       <div class="order-form__field">
-        <label class="order-form__label" for="order-phone">Телефон</label>
-        <input class="order-form__input" type="tel" id="order-phone" name="phone"
-              placeholder="+7 (900) 000-00-00" required>
-        <small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
+        <label class="order-form__label" for="order-messenger">Telegram или Discord</label>
+        <input class="order-form__input" type="text" id="order-messenger" name="messenger"
+              placeholder="@username" required minlength="2">
+        <small class="order-form__hint">Для быстрой связи и поддержки по заказу</small>
       </div>
 
       <div class="order-form__field">
-        <label class="order-form__label" for="order-date">Дата связи</label>
-        <input class="order-form__input" type="date" id="order-date" name="date"
-              placeholder="дд.мм.гггг">
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-topic">Тема заявки</label>
-        <select class="order-form__select" id="order-topic" name="topic" required>
-          <option value="">Выберите тему</option>
-          <option value="order">Заказ товара</option>
-          <option value="consultation">Консультация</option>
-          <option value="return">Возврат</option>
-          <option value="other">Другое</option>
+        <label class="order-form__label" for="order-service">Тип услуги</label>
+        <select class="order-form__select" id="order-service" name="service" required>
+          <option value="">Выберите категорию</option>
+          <option value="ai-sub">Подписка на нейросеть (Claude / ChatGPT / Suno)</option>
+          <option value="license-key">Лицензионный ключ (Windows / Voicemod)</option>
+          <option value="game-pass">Игровой пропуск / Discord Nitro</option>
+          <option value="support">Помощь с активацией / замена</option>
         </select>
       </div>
 
       <div class="order-form__field">
-        <label class="order-form__label" for="order-comment">Комментарий</label>
-        <textarea class="order-form__textarea" id="order-comment" name="comment"
-                  rows="4" placeholder="Укажите дополнительную информацию"></textarea>
+        <label class="order-form__label" for="order-delivery">Способ получения</label>
+        <select class="order-form__select" id="order-delivery" name="delivery" required>
+          <option value="auto-email">Автовыдача на E-mail (1–5 мин)</option>
+          <option value="telegram">Выдача через Telegram-поддержку</option>
+          <option value="game-id">Активация по игровому ID</option>
+        </select>
       </div>
 
-      <div class="order-form__field">
+      <div class="order-form__field order-form__field--wide">
+        <label class="order-form__label" for="order-comment">Детали заказа / Игровой ID / Комментарий</label>
+        <textarea class="order-form__textarea" id="order-comment" name="comment"
+                  rows="4" placeholder="Укажите нужный товар, ваш игровой ID (для PUBG / Brawl Stars) или пожелания"></textarea>
+      </div>
+
+      <div class="order-form__field order-form__field--wide">
         <label class="order-form__label order-form__label--checkbox">
           <input class="order-form__checkbox" type="checkbox" name="agree" required>
-          Я согласен на обработку данных
+          Я согласен с условиями доставки цифровых товаров и обработкой данных
         </label>
       </div>
 
@@ -295,11 +337,15 @@
     </form>
   </dialog>
 
-  <div class="success-message" id="success-message" hidden>
+  <div class="success-message" id="success-message" role="status" aria-live="polite" hidden>
     Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.
   </div>
 
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin defer></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin defer></script>
+  <script src="js/db.js" defer></script>
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/react-app.js" defer></script>
 </body>
 </html>
-# test

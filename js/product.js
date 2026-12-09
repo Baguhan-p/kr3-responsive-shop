@@ -1,7 +1,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
-  const productId = params.get('id');
+  const productId = params.get('id') || '1';
   const product = productsDB[productId];
 
   if (!product) {
@@ -53,40 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const buyBtn     = document.getElementById('p-buy-btn');
   const dialog     = document.getElementById('order-dialog');
-  const closeBtn   = document.getElementById('close-order-dialog');
-  const form       = document.getElementById('order-form');
-  const successMsg = document.getElementById('success-message');
   const commentFld = document.getElementById('order-comment');
 
   if (buyBtn && dialog) {
     buyBtn.addEventListener('click', () => {
       if (commentFld) commentFld.value = 'Заказ: ' + product.title + ' (' + product.price + ')';
       dialog.showModal();
-    });
-  }
-
-  if (closeBtn && dialog) {
-    closeBtn.addEventListener('click', () => dialog.close());
-  }
-
-  if (dialog) {
-    dialog.addEventListener('click', (e) => {
-      const rect = dialog.getBoundingClientRect();
-      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
-        dialog.close();
-      }
-    });
-  }
-
-  if (form && dialog) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      form.reset();
-      dialog.close();
-      if (successMsg) {
-        successMsg.hidden = false;
-        setTimeout(() => { successMsg.hidden = true; }, 4000);
-      }
     });
   }
 });

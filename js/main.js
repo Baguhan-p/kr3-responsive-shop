@@ -4,12 +4,30 @@ const closeBtn   = document.getElementById('close-order-dialog');
 const form       = document.getElementById('order-form');
 const successMsg = document.getElementById('success-message');
 
+// Мобильное бургер-меню
+const menuToggle = document.getElementById('menu-toggle');
+const siteNav    = document.getElementById('site-nav');
+
+if (menuToggle && siteNav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = siteNav.classList.toggle('site-nav--open');
+    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  });
+}
+
 if (openBtn && dialog) {
   openBtn.addEventListener('click', () => dialog.showModal());
 }
 
 if (closeBtn && dialog) {
   closeBtn.addEventListener('click', () => dialog.close());
+}
+
+if (dialog) {
+  dialog.querySelectorAll('[data-dialog-close]').forEach((btn) => {
+    btn.addEventListener('click', () => dialog.close());
+  });
 }
 
 if (dialog) {
@@ -157,6 +175,85 @@ document.addEventListener('click', (e) => {
   sessionStorage.setItem('compareList', JSON.stringify(compareList));
   
   updateCompareUI();
+  window.dispatchEvent(new CustomEvent('shop:compare-updated'));
+});
+
+window.addEventListener('shop:compare-updated', () => {
+  compareList = JSON.parse(sessionStorage.getItem('compareList')) || [];
+  updateCompareUI();
 });
 
 updateCompareUI();
+
+/* ===================================
+   Практическая работа №15:
+   типы данных, операторы, функции и вывод в консоль
+   =================================== */
+
+function formatPrice(price) {
+  return `${price} ${typeof currencySymbol === 'string' ? currencySymbol : 'руб.'}`;
+}
+
+function calculateDiscount(price, discountPercent) {
+  return (price * discountPercent) / 100;
+}
+
+function calculateFinalPrice(price, discountPercent) {
+  const discountValue = calculateDiscount(price, discountPercent);
+  return price - discountValue;
+}
+
+function getProductStatus(item) {
+  if (item.isAvailable) {
+    return 'В наличии';
+  }
+  return 'Нет в наличии';
+}
+
+function createProductSummary(item) {
+  const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
+  const status = getProductStatus(item);
+  return `${item.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+}
+
+if (typeof product === 'object' && product !== null) {
+  const deliveryCost = 0; // цифровая автовыдача
+  let orderCount = 1;
+  orderCount = orderCount + 1;
+
+  // Арифметические операторы
+  const discountValue = calculateDiscount(product.price, product.discountPercent);
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  const totalForTwo = finalPrice * orderCount + deliveryCost;
+
+  // Операторы сравнения
+  const hasPositivePrice = product.price > 0;
+  const hasDiscount = product.discountPercent !== 0 && finalPrice < product.price;
+  const isHighRated = product.rating >= 4.5;
+  const isAiCategory = product.category === 'ai';
+
+  // Логические операторы
+  const canBuy = hasPositivePrice && product.isAvailable;
+  const isPromoCandidate = hasDiscount || isHighRated;
+  const isOutOfStock = !product.isAvailable;
+
+  // Вывод результатов в консоль
+  console.log(`Файл main.js подключён (${typeof shopName === 'string' ? shopName : 'ShopProject'})`);
+  console.log('Объект товара:', product);
+  console.table(product);
+  console.log('Форматированная цена:', formatPrice(product.price));
+  console.log('Размер скидки:', formatPrice(discountValue));
+  console.log('Итоговая цена со скидкой:', formatPrice(finalPrice));
+  console.log('Сумма за 2 шт. с доставкой:', formatPrice(totalForTwo));
+  console.log('Статус товара:', getProductStatus(product));
+  console.log('Краткое описание:', createProductSummary(product));
+  console.log('Проверки операторов:', {
+    hasPositivePrice,
+    hasDiscount,
+    isHighRated,
+    isAiCategory,
+    canBuy,
+    isPromoCandidate,
+    isOutOfStock
+  });
+}

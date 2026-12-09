@@ -59,9 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const matchesPrice = cardPrice >= priceMin && cardPrice <= priceMax;
 
       if (matchesCategory && matchesPrice) {
+        card.dataset.sidebarHidden = 'false';
         card.style.display = 'flex';
         visibleCount++;
       } else {
+        card.dataset.sidebarHidden = 'true';
         card.style.display = 'none';
       }
     });
@@ -73,6 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
       noResultsMsg.hidden = true;
       productsContainer.style.display = 'grid';
     }
+
+    window.dispatchEvent(new CustomEvent('catalog:sidebar-updated'));
   }
 
   categoryCheckboxes.forEach(cb => {

@@ -41,49 +41,44 @@ function renderCompareTable(ids, container) {
       <caption>Сравнение выбранных товаров</caption>
       <thead>
         <tr>
-          <th>Характеристика</th>
+          <th scope="col">Характеристика</th>
           ${items.map(item => `
-            <td style="vertical-align: top;">
-              <img src="${item.image}" alt="${item.title}" class="compare-image">
-              <strong style="display:block; margin-bottom: 10px; min-height: 40px;">${item.title}</strong>
+            <th scope="col" style="vertical-align: top; font-weight: 400; background-color: rgba(15, 23, 42, 0.72);">
+              <img src="${item.image}" alt="${item.title}" width="150" height="112" loading="lazy" class="compare-image">
+              <strong style="display:block; margin-bottom: 10px; min-height: 40px; color: var(--color-white);">${item.title}</strong>
               
-              <!-- Блок действий: красивое выравнивание -->
               <div style="display: flex; flex-direction: column; gap: 8px; align-items: stretch;">
-                
-                <!-- Кнопка Подробнее -->
-                <a href="product.html?id=${item.id}" class="button button--primary" style="width: 100%; text-align: center; padding: 6px 10px; font-size: 0.9rem;">
+                <div data-react-card-actions="${item.id}"></div>
+                <a href="product.html?id=${item.id}" class="button button--secondary" style="width: 100%; padding: 8px 10px; font-size: 0.88rem;">
                   Подробнее
                 </a>
-                
-                <!-- Кнопка Удалить (стилизованная как secondary/danger) -->
-                <button onclick="removeFromCompare('${item.id}')" class="button button--secondary" style="width: 100%; text-align: center; padding: 6px 10px; font-size: 0.9rem; color: var(--color-danger); border-color: var(--color-danger);">
+                <button type="button" onclick="removeFromCompare('${item.id}')" class="button button--danger" style="width: 100%; padding: 8px 10px; font-size: 0.88rem;">
                   Удалить из списка
                 </button>
-                
               </div>
-            </td>
+            </th>
           `).join('')}
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th>Цена</th>
+          <th scope="row">Цена</th>
           ${items.map(item => `<td><strong style="color:var(--color-primary);">${item.price}</strong></td>`).join('')}
         </tr>
         <tr>
-          <th>Продавец</th>
+          <th scope="row">Продавец</th>
           ${items.map(item => `<td>${item.seller}</td>`).join('')}
         </tr>
         <tr>
-          <th>Краткое описание</th>
+          <th scope="row">Краткое описание</th>
           ${items.map(item => `<td>${item.short}</td>`).join('')}
         </tr>
         <tr>
-          <th>Подробное описание</th>
+          <th scope="row">Подробное описание</th>
           ${items.map(item => `<td style="font-size:0.9rem; color:var(--color-muted);">${item.full}</td>`).join('')}
         </tr>
         <tr>
-          <th>Особенности</th>
+          <th scope="row">Особенности</th>
           ${items.map(item => `
             <td>
               <ul style="padding-left: 20px; margin: 0;">
@@ -98,6 +93,9 @@ function renderCompareTable(ids, container) {
   `;
 
   container.innerHTML = tableHTML;
+  if (typeof window.mountShopReactCards === 'function') {
+    window.mountShopReactCards();
+  }
 }
 
 // Глобальная функция для удаления товара
