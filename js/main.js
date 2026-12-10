@@ -256,3 +256,100 @@ if (typeof product === 'object' && product !== null) {
     isOutOfStock
   });
 }
+
+/* ===================================
+   Плавные переходы между страницами и анимация появления элементов
+   =================================== */
+(function initPageAndUiAnimations() {
+  // 1. Плавное появление страницы при загрузке
+  requestAnimationFrame(() => {
+    document.body.classList.add('page-ready');
+  });
+
+  // Сброс состояния при возврате через кнопку «Назад» (bfcache)
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-leaving');
+    document.body.classList.add('page-ready');
+  });
+
+  // 2. Плавный уход со страницы при клике по внутренним ссылкам
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (
+      !href ||
+      href.startsWith('#') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      link.target === '_blank' ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    ) {
+      return;
+    }
+
+    // Если ссылка ведёт на якорь на этой же странице
+    const targetUrl = new URL(link.href, window.location.href);
+    if (
+      targetUrl.pathname === window.location.pathname &&
+      targetUrl.search === window.location.search &&
+      targetUrl.hash
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    document.body.classList.remove('page-ready');
+    document.body.classList.add('page-leaving');
+
+    setTimeout(() => {
+      window.location.href = link.href;
+    }, 220);
+  });
+
+  // 3. Каскадное появление карточек, секций и отзывов при скролле
+  const animatedSelectors = [
+    '.hero',
+    '.discription__section',
+    '.section',
+    '.product-card',
+    '.review-card',
+    '.faq-item',
+    '.catalog-filters',
+    '.product-detail'
+  ];
+
+  const elements = document.querySelectorAll(animatedSelectors.join(', '));
+  if (!elements.length) return;
+
+  // Назначаем задержку для соседних карточек в сетке (эффект волны)
+  document.querySelectorAll('.products-grid, .reviews-grid').forEach((grid) => {
+    Array.from(grid.children).forEach((child, idx) => {
+      child.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 330)}ms`);
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    elements.forEach((el) => {
+      el.classList.add('reveal-item');
+      observer.observe(el);
+    });
+  } else {
+    elements.forEach((el) => el.classList.add('is-visible'));
+  }
+})();

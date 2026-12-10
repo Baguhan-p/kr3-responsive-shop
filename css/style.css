@@ -1490,40 +1490,124 @@ textarea:focus-visible {
 }
 
 /* ===================================
-   Плавный переход между страницами
+   13. Анимации переходов и элементов интерфейса
    =================================== */
-@view-transition {
-  navigation: auto;
+
+/* Плавный переход между страницами */
+body {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-::view-transition-old(root) {
-  animation: page-fade-out 0.22s ease forwards;
+body.page-ready {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-::view-transition-new(root) {
-  animation: page-fade-in 0.28s ease forwards;
+body.page-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
 }
 
-/* Чтобы шапка не мигала при переходе, а оставалась неподвижной */
-.site-header {
-  view-transition-name: site-header;
+/* Анимация появления секций и карточек при прокрутке */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-@keyframes page-fade-out {
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Плавное выезжание правой панели (Корзина / Избранное / Сравнение) */
+@keyframes backdrop-fade-in {
   from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.drawer-backdrop {
+  animation: backdrop-fade-in 0.22s ease forwards;
+}
+
+.drawer-panel {
+  animation: drawer-slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Плавное появление элементов внутри панели */
+@keyframes item-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
     opacity: 1;
     transform: translateY(0);
   }
-  to {
+}
+
+.drawer-item {
+  animation: item-pop-in 0.25s ease forwards;
+}
+
+/* Плавное открытие модального окна заказа */
+@keyframes dialog-zoom-in {
+  from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: scale(0.94) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
-@keyframes page-fade-in {
+.order-dialog[open] {
+  animation: dialog-zoom-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Плавное появление всплывающего уведомления (Toast) */
+@keyframes toast-slide-up {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translate(-50%, 16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.shop-toast {
+  animation: toast-slide-up 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Плавное открытие мобильного меню */
+@keyframes nav-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
@@ -1531,9 +1615,6 @@ textarea:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
+.site-nav--open {
+  animation: nav-drop-in 0.22s ease forwards;
 }
