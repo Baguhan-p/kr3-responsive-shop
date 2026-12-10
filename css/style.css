@@ -1488,3 +1488,52 @@ textarea:focus-visible {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
   z-index: 1300;
 }
+
+/* ===================================
+   Плавный переход между страницами
+   =================================== */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-fade-out 0.22s ease forwards;
+}
+
+::view-transition-new(root) {
+  animation: page-fade-in 0.28s ease forwards;
+}
+
+/* Чтобы шапка не мигала при переходе, а оставалась неподвижной */
+.site-header {
+  view-transition-name: site-header;
+}
+
+@keyframes page-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
