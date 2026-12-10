@@ -186,8 +186,7 @@ window.addEventListener('shop:compare-updated', () => {
 updateCompareUI();
 
 /* ===================================
-   Практическая работа №15:
-   типы данных, операторы, функции и вывод в консоль
+   Расчёты цены и статуса товара
    =================================== */
 
 function formatPrice(price) {
@@ -238,7 +237,7 @@ if (typeof product === 'object' && product !== null) {
   const isOutOfStock = !product.isAvailable;
 
   // Вывод результатов в консоль
-  console.log(`Файл main.js подключён (${typeof shopName === 'string' ? shopName : 'ShopProject'})`);
+  console.log(`Файл main.js подключён (${typeof shopName === 'string' ? shopName : 'KeyVault'})`);
   console.log('Объект товара:', product);
   console.table(product);
   console.log('Форматированная цена:', formatPrice(product.price));

@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   const productId = params.get('id') || '1';
@@ -12,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  document.title = product.title + ' – ShopProject';
+  document.title = product.title + ' — KeyVault';
 
   const pImage     = document.getElementById('p-image');
   const pTitle     = document.getElementById('p-title');

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Учебный интернет-магазин: популярные товары, преимущества и форма заявки.">
-  <title>Главная – Учебный интернет-магазин</title>
+  <meta name="description" content="KeyVault — маркетплейс цифровых товаров: официальные AI-подписки, лицензионные ключи ПО и игровые пропуска с мгновенной автовыдачей 24/7.">
+  <title>KeyVault — Маркетплейс цифровых товаров и AI-подписок</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -17,8 +17,15 @@
     <div class="site-header__inner">
       <div class="site-header__top">
         <a class="site-header__logo" href="index.html">
-          <span class="site-header__logo-badge" aria-hidden="true">SP</span>
-          <span>ShopProject</span>
+          <span class="site-header__logo-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <circle cx="12" cy="10" r="2.5"></circle>
+              <path d="M12 12.5V17"></path>
+              <path d="M12 15.5H14.5"></path>
+            </svg>
+          </span>
+          <span>KeyVault</span>
         </a>
         <div class="site-header__controls">
           <div id="react-header-actions"></div>
@@ -48,11 +55,11 @@
     <section class="hero">
       <div class="hero__content">
         <span class="hero__badge">⚡ Мгновенная автовыдача 24/7</span>
-        <h1 class="hero__title">Учебный интернет-магазин</h1>
-        <p class="hero__text">Цифровые товары, подписки на нейросети, игровые пропуски и лицензионные ключи с моментальной доставкой и гарантией.</p>
+        <h1 class="hero__title">Цифровые ключи и AI-подписки без границ</h1>
+        <p class="hero__text">Официальные подписки на Claude, ChatGPT и Suno AI, лицензионное ПО и игровые пропуска с автоматической доставкой на почту за 60 секунд.</p>
         <div class="hero__actions">
           <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
-          <a class="button button--secondary" href="#popular">Популярные товары</a>
+          <a class="button button--secondary" href="#popular">Хиты продаж</a>
         </div>
       </div>
       <picture class="hero__media">
@@ -61,7 +68,7 @@
         <img
           class="hero__image"
           src="images/hero-mobile.jpg"
-          alt="Витрина цифровых товаров и подписок ShopProject"
+          alt="Витрина цифровых товаров и подписок KeyVault"
           width="640"
           height="360"
         >
@@ -69,18 +76,8 @@
     </section>
 
     <section class="discription__section">
-      <h2 class="discription__section__title">О проекте</h2>
-      <p class="discription__section_text">В рамках данного проекта будет разработан многостраничный сайт интернет-магазина или каталога услуг. Проект будет постепенно расширяться на следующих практических занятиях.</p>
-    </section>
-
-    <section class="section" id="advantages">
-      <h2 class="section__title">Преимущества проекта</h2>
-      <ul class="section__list">
-        <li>понятная HTML-структура;</li>
-        <li>семантические блоки страницы;</li>
-        <li>подключение внешнего CSS-файла;</li>
-        <li>подготовка к разработке многостраничного сайта.</li>
-      </ul>
+      <h2 class="discription__section__title">О сервисе KeyVault</h2>
+      <p class="discription__section_text">KeyVault — проверенный цифровой маркетплейс для оплаты зарубежных нейросетей, лицензионного программного обеспечения и внутриигровых валют. Мы работаем напрямую с официальными дистрибьюторами, поэтому каждый ключ и подписка проходят многоступенчатую проверку перед отправкой клиенту.</p>
     </section>
 
     <section class="section" id="popular">
@@ -129,21 +126,9 @@
       </div>
     </section>
 
-    <aside class="aside-info">
-      <h2 class="aside-info__title">Информация для студентов</h2>
-      <p class="aside-info__text">На следующих практических занятиях этот проект будет расширяться: появятся формы, модальное окно, дополнительные страницы, Flex/Grid, БЭМ-структура и адаптивная версия сайта.</p>
-    </aside>
-
-    <section class="section">
-      <h2 class="section__title">Индивидуальный заказ или помощь</h2>
-      <p class="section__text">Нужна активация подписки на ваш аккаунт, прокачка по игровому ID или консультация по ключу? Оставьте заявку — ответим за 5 минут.</p>
-      <button type="button" class="button button--primary" id="open-order-dialog">Оформить заявку</button>
-    </section>
-      <!-- Блок с отзывами -->
     <section class="section" id="reviews">
       <h2 class="section__title">Отзывы клиентов</h2>
       <div class="reviews-grid">
-        
         <blockquote class="review-card">
           <p class="review-card__text">«Ключ на Windows пришел моментально, активировался без проблем. Спасибо за скорость!»</p>
           <footer class="review-card__author">— Алексей К.</footer>
@@ -158,21 +143,33 @@
           <p class="review-card__text">«Claude Pro — это просто космос для работы с текстами. Подписка оформилась за минуту.»</p>
           <footer class="review-card__author">— Мария С.</footer>
         </blockquote>
-
       </div>
     </section>
 
-    <!-- Фиксированная кнопка прокрутки вверх -->
+    <section class="section" id="advantages">
+      <h2 class="section__title">Почему выбирают нас</h2>
+      <ul class="section__list">
+        <li><strong>Автовыдача 24/7:</strong> ключи активации и инструкции приходят на e-mail сразу после подтверждения оплаты;</li>
+        <li><strong>100% официальные лицензии:</strong> только легальные OEM/Retail ключи и персональные подписки без общих аккаунтов;</li>
+        <li><strong>Гарантия на весь срок:</strong> бесплатная замена или возврат средств при любых технических сложностях;</li>
+        <li><strong>Оперативная поддержка:</strong> отвечаем в Telegram и по почте в течение 5 минут с 09:00 до 22:00 МСК.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Индивидуальный заказ или помощь</h2>
+      <p class="section__text">Нужна активация подписки на ваш аккаунт, прокачка по игровому ID или консультация по ключу? Оставьте заявку — ответим за 5 минут.</p>
+      <button type="button" class="button button--primary" id="open-order-dialog">Оформить заявку</button>
+    </section>
+
     <button class="scroll-top-btn" id="scroll-top-btn" type="button" aria-label="Прокрутить страницу вверх" title="Наверх">
       <span aria-hidden="true">↑</span>
     </button>
 
-    <!-- Блок FAQ -->
     <section class="section faq-section" id="faq">
       <h2 class="section__title">Частые вопросы (FAQ)</h2>
       
       <div class="faq-list">
-        <!-- Вопрос 1 -->
         <article class="faq-item">
           <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-1">
             Как быстро приходит товар после оплаты?
@@ -182,45 +179,49 @@
           </div>
         </article>
 
-        <!-- Вопрос 2 -->
         <article class="faq-item">
           <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-2">
             Что делать, если письмо не пришло?
           </button>
           <div class="faq-answer" id="answer-2" hidden>
-            <p>Проверьте папку «Спам» или «Промоакции». Если письма нет там, напишите нам на info@shopproject.ru с темой заказа — мы вышлем дубликат вручную.</p>
+            <p>Проверьте папку «Спам» или «Промоакции». Если письма нет там, напишите нам на support@keyvault.ru с темой заказа — мы вышлем дубликат вручную.</p>
           </div>
         </article>
 
-        <!-- Вопрос 3 -->
         <article class="faq-item">
           <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-3">
             Можно ли вернуть товар?
           </button>
           <div class="faq-answer" id="answer-3" hidden>
-            <p>Так как товары являются лицензионным, возврат возможен только в случае технической неисправности ключа, подтвержденной скриншотом ошибки активации. Срок обращения — 7 дней.</p>
+            <p>Так как товары являются лицензионными ключами, возврат возможен в случае технической неисправности ключа, подтверждённой скриншотом ошибки активации. Срок обращения — 7 дней.</p>
           </div>
         </article>
 
-        <!-- Вопрос 4 -->
         <article class="faq-item">
           <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-4">
             Что если я не уверен в продукте?
           </button>
           <div class="faq-answer" id="answer-4" hidden>
-            <p>Вы всегда можете посмотреть обзоры других пользователей на интересующий товар или услугу. Так же вы сами можете написать отзыв на товар после покупки, чтобы помочь нам улучшить сервис и помочь другим пользователям.</p>
+            <p>Вы всегда можете посмотреть обзоры и оценки других покупателей на странице интересующего товара или обратиться в поддержку перед покупкой для бесплатной консультации.</p>
           </div>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="contacts">
+<footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
       <div class="site-footer__column">
         <a class="site-footer__brand" href="index.html">
-          <span class="site-header__logo-badge" aria-hidden="true">SP</span>
-          <span>ShopProject</span>
+          <span class="site-header__logo-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <circle cx="12" cy="10" r="2.5"></circle>
+              <path d="M12 12.5V17"></path>
+              <path d="M12 15.5H14.5"></path>
+            </svg>
+          </span>
+          <span>KeyVault</span>
         </a>
         <p class="site-footer__text">Цифровые товары, AI-подписки, лицензионные ключи и игровые пропуски с мгновенной автовыдачей.</p>
         <div class="site-footer__badges">
@@ -252,17 +253,19 @@
       <div class="site-footer__column">
         <h3 class="site-footer__title">Связь и режим</h3>
         <ul class="site-footer__list">
-          <li><a href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
-          <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li>г. Москва, ул. Тверская, д. 18, офис 405</li>
           <li>Поддержка: 09:00 – 22:00 МСК</li>
+          <li><a href="tel:+74951284490">+7 (495) 128-44-90</a></li>
+          <li>Telegram: <a href="https://t.me/keyvault_support" target="_blank" rel="noopener noreferrer">@keyvault_support</a></li>
+          <li><a href="mailto:support@keyvault.ru">support@keyvault.ru</a></li>
           <li>Автовыдача ключей: 24/7</li>
         </ul>
       </div>
     </div>
 
     <div class="site-footer__bottom">
-      <p class="site-footer__copy">&copy; 2026 ShopProject. Все права защищены.</p>
-      <p class="site-footer__copy">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <p class="site-footer__copy">&copy; 2026 KeyVault. Все права защищены.</p>
+      <p class="site-footer__copy">Официальный магазин цифровых лицензий и подписок</p>
     </div>
   </footer>
 
@@ -275,18 +278,15 @@
     </div>
 
     <form class="order-form" id="order-form" novalidate>
-
       <div class="order-form__field">
         <label class="order-form__label" for="order-email">E-mail для доставки</label>
-        <input class="order-form__input" type="email" id="order-email" name="email"
-              placeholder="example@mail.ru" required>
+        <input class="order-form__input" type="email" id="order-email" name="email" placeholder="example@mail.ru" required>
         <small class="order-form__hint">Сюда придёт ключ или инструкция по активации</small>
       </div>
 
       <div class="order-form__field">
         <label class="order-form__label" for="order-messenger">Telegram или Discord</label>
-        <input class="order-form__input" type="text" id="order-messenger" name="messenger"
-              placeholder="@username" required minlength="2">
+        <input class="order-form__input" type="text" id="order-messenger" name="messenger" placeholder="@username" required minlength="2">
         <small class="order-form__hint">Для быстрой связи и поддержки по заказу</small>
       </div>
 
@@ -312,8 +312,7 @@
 
       <div class="order-form__field order-form__field--wide">
         <label class="order-form__label" for="order-comment">Детали заказа / Игровой ID / Комментарий</label>
-        <textarea class="order-form__textarea" id="order-comment" name="comment"
-                  rows="4" placeholder="Укажите нужный товар, ваш игровой ID (для PUBG / Brawl Stars) или пожелания"></textarea>
+        <textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Укажите нужный товар, ваш игровой ID (для PUBG / Brawl Stars) или пожелания"></textarea>
       </div>
 
       <div class="order-form__field order-form__field--wide">
@@ -327,12 +326,11 @@
         <button type="button" class="button button--secondary" id="close-order-dialog">Закрыть</button>
         <button type="submit" class="button button--primary">Отправить заявку</button>
       </div>
-
     </form>
   </dialog>
 
   <div class="success-message" id="success-message" role="status" aria-live="polite" hidden>
-    Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.
+    Заявка успешно отправлена! Менеджер свяжется с вами в ближайшее время.
   </div>
 
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin defer></script>

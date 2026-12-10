@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
-  <title>Каталог товаров – Учебный интернет-магазин</title>
+  <meta name="description" content="Каталог цифровых товаров KeyVault: подписки на нейросети, лицензионные ключи Windows, Discord Nitro и игровые пропуски.">
+  <title>Каталог товаров — KeyVault</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -17,8 +17,15 @@
     <div class="site-header__inner">
       <div class="site-header__top">
         <a class="site-header__logo" href="index.html">
-          <span class="site-header__logo-badge" aria-hidden="true">SP</span>
-          <span>ShopProject</span>
+          <span class="site-header__logo-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <circle cx="12" cy="10" r="2.5"></circle>
+              <path d="M12 12.5V17"></path>
+              <path d="M12 15.5H14.5"></path>
+            </svg>
+          </span>
+          <span>KeyVault</span>
         </a>
         <div class="site-header__controls">
           <div id="react-header-actions"></div>
@@ -52,7 +59,7 @@
 
     <section class="section">
       <h1 class="section__title">Каталог товаров</h1>
-      <p class="section__text">На этой странице представлен учебный каталог товаров.</p>
+      <p class="section__text">Выберите нужную подписку, программное обеспечение или игровой пропуск с моментальной автовыдачей.</p>
     </section>
 
     <section class="catalog-layout">
@@ -110,7 +117,6 @@
 
         <div class="products-grid" id="products-container">
           
-          <!-- Товар 1: Популярное + Нейросети -->
           <article class="product-card" data-id="1" data-category="popular,ai" data-price="1990">
             <img class="product-card__image" src="images/product-1.jpg" alt="Подписка на нейросеть Claude Pro на 1 месяц" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">Подписка Claude Pro (1 мес.)</h3>
@@ -123,7 +129,6 @@
             </div>
           </article>
 
-          <!-- Товар 2: Популярное -->
           <article class="product-card" data-id="2" data-category="popular" data-price="2490">
             <img class="product-card__image" src="images/product-2.jpg" alt="Пожизненная лицензия голосового чейнджера Voicemod Pro" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">VOICEMOD PRO Навсегда 🎙️</h3>
@@ -136,7 +141,6 @@
             </div>
           </article>
 
-          <!-- Товар 3: Популярное -->
           <article class="product-card" data-id="3" data-category="popular" data-price="890">
             <img class="product-card__image" src="images/product-3.jpg" alt="Лицензионный ключ активации Windows 10 и 11" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">Ключ Windows 10/11 Pro/Home</h3>
@@ -149,7 +153,6 @@
             </div>
           </article>
 
-          <!-- Товар 4: Новинка + Игры -->
           <article class="product-card" data-id="4" data-category="new,games" data-price="1490">
             <img class="product-card__image" src="images/product-4.jpg" alt="Подписка Discord Nitro Full и 2 буста сервера" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">🌟 NITRO FULL + BOOSTS 🌟</h3>
@@ -162,7 +165,6 @@
             </div>
           </article>
 
-          <!-- Товар 5: Игры -->
           <article class="product-card" data-id="5" data-category="games" data-price="3200">
             <img class="product-card__image" src="images/product-5.jpg" alt="Боевой пропуск Elite Pass 100 уровня для PUBG Mobile" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">Elite Pass lvl 100 (PUBG)</h3>
@@ -175,7 +177,6 @@
             </div>
           </article>
 
-          <!-- Товар 6: Новинка + Нейросети -->
           <article class="product-card" data-id="6" data-category="new,ai" data-price="1100">
             <img class="product-card__image" src="images/product-6.jpg" alt="Подписка на музыкальный генератор Suno AI Pro" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">⚡️ SUNO AI PRO ⚡️</h3>
@@ -188,7 +189,6 @@
             </div>
           </article>
 
-          <!-- Товар 7: Игры -->
           <article class="product-card" data-id="7" data-category="games" data-price="450">
             <img class="product-card__image" src="images/product-7.jpg" alt="Сезонный пропуск Brawl Pass Plus для Brawl Stars" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">☑️ BRAWL PASS PLUS ☑️</h3>
@@ -201,7 +201,6 @@
             </div>
           </article>
 
-          <!-- Товар 8: Новинка + Нейросети -->
           <article class="product-card" data-id="8" data-category="new,ai" data-price="2990">
             <img class="product-card__image" src="images/product-8.jpg" alt="Подписка ChatGPT Plus с доступом к GPT-4o и Codex" width="640" height="480" loading="lazy">
             <h3 class="product-card__title">☪️ ЧатГПТ Plus K12 | CODEX 🔑</h3>
@@ -226,12 +225,19 @@
     </button>
   </main>
 
-  <footer class="site-footer" id="contacts">
+<footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
       <div class="site-footer__column">
         <a class="site-footer__brand" href="index.html">
-          <span class="site-header__logo-badge" aria-hidden="true">SP</span>
-          <span>ShopProject</span>
+          <span class="site-header__logo-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <circle cx="12" cy="10" r="2.5"></circle>
+              <path d="M12 12.5V17"></path>
+              <path d="M12 15.5H14.5"></path>
+            </svg>
+          </span>
+          <span>KeyVault</span>
         </a>
         <p class="site-footer__text">Цифровые товары, AI-подписки, лицензионные ключи и игровые пропуски с мгновенной автовыдачей.</p>
         <div class="site-footer__badges">
@@ -263,26 +269,29 @@
       <div class="site-footer__column">
         <h3 class="site-footer__title">Связь и режим</h3>
         <ul class="site-footer__list">
-          <li><a href="mailto:info@shopproject.ru">info@shopproject.ru</a></li>
-          <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li>г. Москва, ул. Тверская, д. 18, офис 405</li>
           <li>Поддержка: 09:00 – 22:00 МСК</li>
+          <li><a href="tel:+74951284490">+7 (495) 128-44-90</a></li>
+          <li>Telegram: <a href="https://t.me/keyvault_support" target="_blank" rel="noopener noreferrer">@keyvault_support</a></li>
+          <li><a href="mailto:support@keyvault.ru">support@keyvault.ru</a></li>
           <li>Автовыдача ключей: 24/7</li>
         </ul>
       </div>
     </div>
 
     <div class="site-footer__bottom">
-      <p class="site-footer__copy">&copy; 2026 ShopProject. Все права защищены.</p>
-      <p class="site-footer__copy">Дисциплина: Фронтенд и бэкенд разработка</p>
+      <p class="site-footer__copy">&copy; 2026 KeyVault. Все права защищены.</p>
+      <p class="site-footer__copy">Официальный магазин цифровых лицензий и подписок</p>
     </div>
   </footer>
 
+  
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin defer></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/db.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/catalog.js" defer></script>
+  <script src="js/compare.js" defer></script>
   <script src="js/react-app.js" defer></script>
 </body>
 </html>
