@@ -624,12 +624,14 @@ body {
    11. Фиксированная кнопка «Наверх»
    =================================== */
 .scroll-top-btn {
-  right: 16px;
-  bottom: 16px;
+  display: none;
 }
 
 @media (min-width: 768px) {
   .scroll-top-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     right: 32px;
     bottom: 32px;
   }
