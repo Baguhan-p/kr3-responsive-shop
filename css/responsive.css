@@ -168,6 +168,26 @@ body {
   font-size: 0.84rem;
 }
 
+.header-pill-btn.header-pill-btn--profile {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.header-pill-btn.header-pill-btn--profile img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
 .site-header__menu-btn {
   width: 38px;
   height: 38px;
@@ -190,6 +210,15 @@ body {
     padding: 8px 12px;
     min-height: 40px;
     gap: 6px;
+  }
+
+  .header-pill-btn.header-pill-btn--profile {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    gap: 0;
   }
 
   .site-header__menu-btn {
@@ -556,13 +585,8 @@ body {
    =================================== */
 .site-footer__inner {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 16px;
-}
-
-.site-footer__column:first-child,
-.site-footer__column:last-child {
-  grid-column: 1 / -1;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 .site-footer__bottom {
@@ -574,13 +598,8 @@ body {
 
 @media (min-width: 768px) {
   .site-footer__inner {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 1.3fr 0.8fr 1.2fr;
     gap: var(--space-xl, 32px);
-  }
-
-  .site-footer__column:first-child,
-  .site-footer__column:last-child {
-    grid-column: auto;
   }
 
   .site-footer__bottom {
