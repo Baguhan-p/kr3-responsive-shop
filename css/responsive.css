@@ -120,10 +120,36 @@ body {
 
 .site-header__top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
+  max-width: 100%;
+}
+
+#react-header-actions {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.site-header__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.site-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  max-width: 100%;
 }
 
 .site-header__logo {
@@ -148,17 +174,6 @@ body {
   .site-header__logo span:last-child {
     display: inline;
   }
-}
-
-.site-header__controls {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
-.site-header__actions {
-  gap: 5px;
 }
 
 .header-pill-btn {

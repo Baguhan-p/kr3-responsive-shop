@@ -145,4 +145,19 @@ const productsDB = {
   }
 };
 
+// Подмешиваем товары, выложенные пользователями (из localStorage)
+try {
+  const userProductsRaw = localStorage.getItem('keyvault_user_products_v1');
+  const userProducts = userProductsRaw ? JSON.parse(userProductsRaw) : [];
+  if (Array.isArray(userProducts)) {
+    userProducts.forEach((p) => {
+      if (p && p.id) {
+        productsDB[String(p.id)] = p;
+      }
+    });
+  }
+} catch {
+  // ignore storage errors
+}
+
 window.productsDB = productsDB;

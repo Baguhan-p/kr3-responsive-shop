@@ -267,7 +267,25 @@
       this.showToast('Данные профиля сохранены');
     },
 
-    addOrder(title, totalText) {
+    addBonus(points) {
+      const amount = Math.max(0, Math.round(Number(points) || 0));
+      if (!amount) return;
+      this.profile = { ...this.profile, bonus: (Number(this.profile.bonus) || 0) + amount };
+      writeStorage(PROFILE_KEY, this.profile);
+      this.notify();
+    },
+
+    spendBonus(points) {
+      const amount = Math.max(0, Math.round(Number(points) || 0));
+      const current = Number(this.profile.bonus) || 0;
+      if (amount > current) return false;
+      this.profile = { ...this.profile, bonus: current - amount };
+      writeStorage(PROFILE_KEY, this.profile);
+      this.notify();
+      return true;
+    },
+
+    addOrder(title, totalText, bonusOverride) {
       const now = new Date();
       const dateStr = now.toLocaleDateString('ru-RU');
       const orderId = `KV-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -280,11 +298,16 @@
       };
       this.orders = [newOrder, ...this.orders];
       writeStorage(ORDERS_KEY, this.orders);
+      const earned = typeof bonusOverride === 'number'
+        ? bonusOverride
+        : Math.max(50, Math.round(parsePriceNumber(totalText) * 0.1));
+      this.profile = { ...this.profile, bonus: (Number(this.profile.bonus) || 0) + earned };
+      writeStorage(PROFILE_KEY, this.profile);
       this.addNotification({
         type: 'order',
         badge: 'Покупка',
-        title: `Заказ #${orderId} оформлен`,
-        text: `${title} — ключ активации уже доступен в личном профиле.`
+        title: `Заказ #${orderId} оформлен (+${earned} баллов)`,
+        text: `${title} — ключ активации уже доступен в личном профиле. Начислено ${earned} баллов для розыгрышей.`
       });
       this.notify();
     },
@@ -314,6 +337,8 @@
     }
   };
 
+  window.keyvaultStore = shopStore;
+
   function useShopStore() {
     const [, setTick] = useState(0);
     useEffect(() => shopStore.subscribe(() => setTick((t) => t + 1)), []);
@@ -321,7 +346,7 @@
   }
 
   /* ===================================
-     Кнопки в шапке (Уведомления, Сравнение, Избранное, Корзина, Профиль)
+     Кнопки в шапке (Поиск, Продать, Чаты, Уведомления, Сравнение, Избранное, Корзина, Профиль)
      =================================== */
   window.addEventListener('shop:compare-updated', () => {
     shopStore.syncCompareFromSession();
@@ -329,14 +354,66 @@
 
   function HeaderActions() {
     const store = useShopStore();
+    const [chatUnread, setChatUnread] = useState(0);
     const totalItems = store.cart.length;
     const favCount = store.favorites.length;
     const compareCount = store.compare.length;
     const unreadNotifs = store.notifications.filter((n) => n.unread).length;
 
+    useEffect(() => {
+      const syncUnread = (e) => {
+        if (e && typeof e.detail === 'number') {
+          setChatUnread(e.detail);
+        }
+      };
+      window.addEventListener('kv:chat-unread', syncUnread);
+      if (typeof window.kvGetChatUnread === 'function') {
+        setChatUnread(window.kvGetChatUnread());
+      }
+      return () => window.removeEventListener('kv:chat-unread', syncUnread);
+    }, []);
+
     return h(
       'div',
       { className: 'site-header__actions' },
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'header-pill-btn header-pill-btn--search',
+          onClick: () => window.dispatchEvent(new CustomEvent('kv:open-search')),
+          title: 'Глобальный поиск по сайту (Ctrl+K)',
+          'aria-label': 'Поиск по сайту'
+        },
+        h('span', { 'aria-hidden': 'true' }, '🔍'),
+        h('span', { className: 'header-pill-btn__kbd' }, 'Ctrl K')
+      ),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'header-pill-btn header-pill-btn--sell',
+          onClick: () => window.dispatchEvent(new CustomEvent('kv:open-sell')),
+          title: 'Выложить свой товар на продажу (+150 баллов)',
+          'aria-label': 'Выложить свой товар'
+        },
+        h('span', { 'aria-hidden': 'true' }, '+'),
+        h('span', { className: 'header-pill-btn__label' }, 'Продать')
+      ),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'header-pill-btn',
+          onClick: () => window.dispatchEvent(new CustomEvent('kv:open-messenger')),
+          title: 'Чаты с продавцами и покупателями',
+          'aria-label': `Чаты (${chatUnread})`
+        },
+        h('span', { 'aria-hidden': 'true' }, '💬'),
+        chatUnread > 0
+          ? h('span', { className: 'header-pill-btn__badge header-pill-btn__badge--chat' }, String(chatUnread))
+          : null
+      ),
       h(
         'button',
         {

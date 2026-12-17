@@ -2097,3 +2097,849 @@ body.page-leaving {
   padding: 8px 14px;
   flex-shrink: 0;
 }
+
+
+/* ===================================
+   15. Новые React-модули:
+       Глобальный поиск, Выложить товар,
+       Чаты (VK/TG), Розыгрыши, Пополнить Steam
+   =================================== */
+
+/* Кнопки Поиска, Продать и Чатов в шапке */
+.header-pill-btn--search {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: var(--color-border);
+  color: var(--color-muted);
+}
+
+.header-pill-btn__kbd {
+  display: none;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 0.7rem;
+  font-family: inherit;
+  color: var(--color-subtle);
+}
+
+@media (min-width: 1180px) {
+  .header-pill-btn__kbd {
+    display: inline-block;
+  }
+}
+
+.header-pill-btn--sell {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+}
+
+.header-pill-btn--sell:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border-color: rgba(110, 231, 183, 0.7);
+  color: #ffffff;
+}
+
+.header-pill-btn__badge--chat {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+}
+
+/* Общий бэкдроп для центрированных React-модалок */
+.kv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.kv-modal {
+  width: min(100%, 640px);
+  max-height: calc(100vh - 32px);
+  background: #0f172a;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 36px rgba(59, 130, 246, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.kv-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(17, 24, 39, 0.85);
+}
+
+.kv-modal__title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kv-modal__body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  display: grid;
+  gap: 16px;
+}
+
+/* --- 1. Глобальный поиск (Command Palette) --- */
+.kv-search-modal {
+  width: min(100%, 660px);
+  align-self: flex-start;
+  margin-top: min(8vh, 64px);
+}
+
+.kv-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(17, 24, 39, 0.92);
+}
+
+.kv-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.kv-search-input:focus-visible {
+  outline: none;
+}
+
+.kv-search-input::placeholder {
+  color: var(--color-subtle);
+}
+
+.kv-search-results {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.kv-search-group-title {
+  margin: 8px 8px 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-subtle);
+}
+
+.kv-search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.kv-search-item:hover,
+.kv-search-item--active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.4);
+  color: var(--color-white);
+}
+
+.kv-search-item__thumb {
+  width: 44px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.kv-search-item__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.kv-search-item__meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kv-search-item__title {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--color-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kv-search-item__sub {
+  font-size: 0.8rem;
+  color: var(--color-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kv-search-item__price {
+  font-weight: 700;
+  color: #93c5fd;
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.kv-search-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.78rem;
+  color: var(--color-subtle);
+  background: rgba(11, 15, 25, 0.7);
+}
+
+/* --- 2. Выложить свой товар (пресеты картинок) --- */
+.sell-image-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sell-image-preset {
+  padding: 3px;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.9);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.sell-image-preset--active {
+  border-color: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+  transform: translateY(-1px);
+}
+
+.sell-image-preset img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.sell-bonus-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.user-lot-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+/* --- 3. Мессенджер «Чаты» (стиль VK / Telegram) --- */
+.kv-messenger-modal {
+  width: min(100%, 960px);
+  height: min(86vh, 680px);
+}
+
+.kv-messenger {
+  display: grid;
+  grid-template-columns: 1fr;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .kv-messenger {
+    grid-template-columns: 310px minmax(0, 1fr);
+  }
+}
+
+.kv-messenger__sidebar {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--color-border);
+  background: rgba(11, 15, 25, 0.65);
+  min-height: 0;
+}
+
+.kv-messenger__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kv-messenger__tab {
+  padding: 7px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kv-messenger__tab:hover {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--color-white);
+}
+
+.kv-messenger__tab--active {
+  background: var(--gradient-primary);
+  color: #ffffff;
+}
+
+.kv-messenger__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kv-chat-thread {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.kv-chat-thread:hover {
+  background: rgba(30, 41, 59, 0.65);
+}
+
+.kv-chat-thread--active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+.kv-chat-thread__avatar {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kv-chat-thread__online {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #0f172a;
+}
+
+.kv-chat-thread__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.kv-chat-thread__name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kv-chat-thread__role {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.kv-chat-thread__role--seller {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.kv-chat-thread__role--buyer {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.kv-chat-thread__role--support {
+  background: rgba(139, 92, 246, 0.24);
+  color: #c4b5fd;
+}
+
+.kv-chat-thread__product {
+  font-size: 0.76rem;
+  color: #93c5fd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.kv-chat-thread__preview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.kv-chat-thread__preview {
+  font-size: 0.78rem;
+  color: var(--color-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kv-chat-thread__unread {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kv-messenger__main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.kv-messenger__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(17, 24, 39, 0.85);
+}
+
+.kv-messenger__deal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kv-messenger__deal-img {
+  width: 44px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.kv-messenger__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kv-msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kv-msg--them {
+  align-self: flex-start;
+  background: rgba(30, 41, 59, 0.92);
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: 4px;
+  color: var(--color-text);
+}
+
+.kv-msg--me {
+  align-self: flex-end;
+  background: var(--gradient-primary);
+  border-bottom-right-radius: 4px;
+  color: #ffffff;
+}
+
+.kv-msg__time {
+  font-size: 0.7rem;
+  opacity: 0.72;
+  align-self: flex-end;
+}
+
+.kv-messenger__composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+  background: rgba(11, 15, 25, 0.8);
+}
+
+.kv-messenger--mobile-chat .kv-messenger__sidebar {
+  display: none;
+}
+
+.kv-messenger--mobile-list .kv-messenger__main {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .kv-messenger--mobile-chat .kv-messenger__sidebar,
+  .kv-messenger--mobile-list .kv-messenger__main {
+    display: flex;
+  }
+
+  .kv-messenger__back-btn {
+    display: none;
+  }
+}
+
+/* Плавающая кнопка открытия мессенджера в левом нижнем углу */
+.kv-chat-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.kv-chat-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(124, 58, 237, 0.55);
+}
+
+/* --- 4. Секция «Розыгрыши» на главной --- */
+.giveaways-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.giveaways-points-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(139, 92, 246, 0.2));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.giveaways-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .giveaways-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.giveaway-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(30, 27, 75, 0.65) 0%, rgba(15, 23, 42, 0.88) 100%);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.giveaway-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 139, 250, 0.6);
+}
+
+.giveaway-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.giveaway-card__badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 92, 246, 0.22);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  color: #ddd6fe;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.giveaway-card__timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #38bdf8;
+  background: rgba(14, 165, 233, 0.14);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.giveaway-card__title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.giveaway-card__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(11, 15, 25, 0.55);
+  border: 1px solid var(--color-border);
+  font-size: 0.82rem;
+}
+
+.giveaway-card__stat-label {
+  display: block;
+  color: var(--color-subtle);
+  font-size: 0.74rem;
+}
+
+.giveaway-card__stat-val {
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.giveaway-card__actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* --- 5. Секция «Пополнить Steam» на главной --- */
+.steam-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(12, 34, 68, 0.85) 55%, rgba(23, 37, 84, 0.8) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.55), 0 0 32px rgba(14, 165, 233, 0.14);
+}
+
+@media (min-width: 900px) {
+  .steam-card {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+    align-items: start;
+  }
+}
+
+.steam-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.steam-logo-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1b2838 0%, #2a475e 50%, #0ea5e9 100%);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.steam-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.steam-chip {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.steam-chip:hover,
+.steam-chip--active {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.2);
+  color: #ffffff;
+}
+
+.steam-summary {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: rgba(11, 15, 25, 0.72);
+  border: 1px solid var(--color-border);
+  display: grid;
+  gap: 12px;
+}
+
+.steam-summary__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--color-muted);
+}
+
+.steam-summary__row strong {
+  color: var(--color-white);
+}
+
+.steam-summary__total {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.steam-summary__bonus {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+}
