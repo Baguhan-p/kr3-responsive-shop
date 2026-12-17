@@ -43,16 +43,40 @@ if (dialog) {
 }
 
 if (form) {
+  const getFieldErrorText = (field) => {
+    if (field.validity.valueMissing) return 'Заполните это обязательное поле.';
+    if (field.validity.typeMismatch && field.type === 'email') return 'Введите корректный e-mail (например, name@mail.ru).';
+    if (field.validity.tooShort) return `Минимальная длина — ${field.minLength} символа.`;
+    return 'Проверьте корректность значения.';
+  };
+
+  const syncFieldError = (field, showError) => {
+    const errEl = field.id ? document.getElementById(`${field.id}-error`) : null;
+    if (showError) {
+      field.setAttribute('aria-invalid', 'true');
+      if (errEl) {
+        errEl.textContent = getFieldErrorText(field);
+        errEl.hidden = false;
+      }
+    } else {
+      field.removeAttribute('aria-invalid');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    }
+  };
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     let isValid = true;
 
     form.querySelectorAll('input, select, textarea').forEach((field) => {
       if (!field.checkValidity()) {
-        field.setAttribute('aria-invalid', 'true');
+        syncFieldError(field, true);
         isValid = false;
       } else {
-        field.removeAttribute('aria-invalid');
+        syncFieldError(field, false);
       }
     });
 
@@ -73,7 +97,7 @@ if (form) {
     const target = event.target;
     if (!target.matches('input, select, textarea')) return;
     if (target.checkValidity()) {
-      target.removeAttribute('aria-invalid');
+      syncFieldError(target, false);
     }
   });
 }

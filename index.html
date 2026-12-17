@@ -38,7 +38,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
+            <a class="site-nav__link site-nav__link--active" aria-current="page" href="index.html">Главная</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="catalog.html">Каталог</a>
@@ -258,8 +258,9 @@
           <li>📍 г. Москва, ул. Тверская, д. 18, офис 405</li>
           <li>🕒 Поддержка: 09:00 – 22:00 МСК</li>
           <li>📞 <a href="tel:+74951284490">+7 (495) 128-44-90</a></li>
-          <li>✈️ Telegram: <a href="https://t.me/keyvault_support" target="_blank" rel="noopener noreferrer">@keyvault_support</a></li>
           <li>✉️ <a href="mailto:support@keyvault.ru">support@keyvault.ru</a></li>
+          <li>✈️ Telegram: <a href="https://t.me/keyvault_support" target="_blank" rel="noopener noreferrer">@keyvault_support</a></li>
+          <li>💬 VK: <a href="https://vk.com/keyvault_shop" target="_blank" rel="noopener noreferrer">vk.com/keyvault_shop</a></li>
           <li>⚡ Автовыдача ключей: 24/7</li>
         </ul>
       </div>
@@ -280,27 +281,32 @@
     </div>
 
     <form class="order-form" id="order-form" novalidate>
+      <p class="form-note order-form__field--wide">Поля, отмеченные звёздочкой (*), обязательны для заполнения.</p>
+
       <div class="order-form__field">
-        <label class="order-form__label" for="order-email">E-mail для доставки</label>
-        <input class="order-form__input" type="email" id="order-email" name="email" placeholder="example@mail.ru" required>
-        <small class="order-form__hint">Сюда придёт ключ или инструкция по активации</small>
+        <label class="order-form__label" for="order-email">E-mail для доставки *</label>
+        <input class="order-form__input" type="email" id="order-email" name="email" placeholder="example@mail.ru" aria-describedby="order-email-hint order-email-error" required>
+        <small class="order-form__hint" id="order-email-hint">Сюда придёт ключ или инструкция по активации</small>
+        <p class="form-error" id="order-email-error" role="alert" hidden></p>
       </div>
 
       <div class="order-form__field">
-        <label class="order-form__label" for="order-messenger">Telegram или Discord</label>
-        <input class="order-form__input" type="text" id="order-messenger" name="messenger" placeholder="@username" required minlength="2">
-        <small class="order-form__hint">Для быстрой связи и поддержки по заказу</small>
+        <label class="order-form__label" for="order-messenger">Telegram или Discord *</label>
+        <input class="order-form__input" type="text" id="order-messenger" name="messenger" placeholder="@username" aria-describedby="order-messenger-hint order-messenger-error" required minlength="2">
+        <small class="order-form__hint" id="order-messenger-hint">Для быстрой связи и поддержки по заказу</small>
+        <p class="form-error" id="order-messenger-error" role="alert" hidden></p>
       </div>
 
       <div class="order-form__field">
-        <label class="order-form__label" for="order-service">Тип услуги</label>
-        <select class="order-form__select" id="order-service" name="service" required>
+        <label class="order-form__label" for="order-service">Тип услуги *</label>
+        <select class="order-form__select" id="order-service" name="service" aria-describedby="order-service-error" required>
           <option value="">Выберите категорию</option>
           <option value="ai-sub">Подписка на нейросеть (Claude / ChatGPT / Suno)</option>
           <option value="license-key">Лицензионный ключ (Windows / Voicemod)</option>
           <option value="game-pass">Игровой пропуск / Discord Nitro</option>
           <option value="support">Помощь с активацией / замена</option>
         </select>
+        <p class="form-error" id="order-service-error" role="alert" hidden></p>
       </div>
 
       <div class="order-form__field">

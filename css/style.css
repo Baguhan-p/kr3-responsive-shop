@@ -964,6 +964,19 @@ textarea:focus-visible {
   border-color: var(--color-danger);
 }
 
+.form-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.form-error {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #fecaca;
+}
+
 .success-message {
   max-width: var(--container-width);
   margin: var(--space-lg) auto;
@@ -2122,16 +2135,18 @@ body.page-leaving {
   position: absolute;
   top: -4px;
   right: -4px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
   border-radius: var(--radius-pill);
   background: var(--gradient-primary);
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 800;
-  line-height: 18px;
-  text-align: center;
+  line-height: 1;
   border: 2px solid #0b0f19;
   pointer-events: none;
 }
