@@ -39,8 +39,6 @@ func CalculateCartTotal(items []CartItem) (total float64, count int) {
 }
 
 func main() {
-	fmt.Println("=== KeyVault Go: расчёты для маркетплейса ===")
-
 	// Функция 1: расчёт скидки на пополнение Steam
 	steamAmount := 2500.0
 	commStd, discStd, totalStd := CalculateSteamDiscount(steamAmount, "")

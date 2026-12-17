@@ -627,8 +627,20 @@ body {
    =================================== */
 .site-footer__inner {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 20px 14px;
+}
+
+.site-footer__column {
+  min-width: 0;
+}
+
+.site-footer__column:first-child {
+  grid-column: 1 / -1;
+}
+
+.site-footer__list li {
+  overflow-wrap: anywhere;
 }
 
 .site-footer__bottom {
@@ -642,6 +654,10 @@ body {
   .site-footer__inner {
     grid-template-columns: 1.3fr 0.8fr 1.2fr;
     gap: var(--space-xl, 32px);
+  }
+
+  .site-footer__column:first-child {
+    grid-column: auto;
   }
 
   .site-footer__bottom {
