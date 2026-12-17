@@ -2105,35 +2105,73 @@ body.page-leaving {
        Чаты (VK/TG), Розыгрыши, Пополнить Steam
    =================================== */
 
-/* Кнопки Поиска, Продать и Чатов в шапке */
+/* Компактные круглые кнопки действий в шапке с угловым бейджиком */
+.header-pill-btn--icon {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+.header-pill-btn__dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid #0b0f19;
+  pointer-events: none;
+}
+
+.header-pill-btn__sell-text {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .header-pill-btn__sell-text {
+    display: inline;
+  }
+}
+
 .header-pill-btn--search {
   background: rgba(15, 23, 42, 0.85);
   border-color: var(--color-border);
   color: var(--color-muted);
 }
 
-.header-pill-btn__kbd {
-  display: none;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: rgba(148, 163, 184, 0.14);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  font-size: 0.7rem;
-  font-family: inherit;
-  color: var(--color-subtle);
-}
-
-@media (min-width: 1180px) {
-  .header-pill-btn__kbd {
-    display: inline-block;
-  }
-}
-
 .header-pill-btn--sell {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--radius-pill);
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   border-color: rgba(52, 211, 153, 0.45);
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+}
+
+@media (min-width: 1180px) {
+  .header-pill-btn--sell {
+    width: auto;
+    padding: 0 14px;
+    gap: 6px;
+  }
 }
 
 .header-pill-btn--sell:hover {

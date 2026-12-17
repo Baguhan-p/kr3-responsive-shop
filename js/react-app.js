@@ -380,13 +380,12 @@
         'button',
         {
           type: 'button',
-          className: 'header-pill-btn header-pill-btn--search',
+          className: 'header-pill-btn header-pill-btn--icon header-pill-btn--search',
           onClick: () => window.dispatchEvent(new CustomEvent('kv:open-search')),
           title: 'Глобальный поиск по сайту (Ctrl+K)',
           'aria-label': 'Поиск по сайту'
         },
-        h('span', { 'aria-hidden': 'true' }, '🔍'),
-        h('span', { className: 'header-pill-btn__kbd' }, 'Ctrl K')
+        h('span', { 'aria-hidden': 'true' }, '🔍')
       ),
       h(
         'button',
@@ -397,72 +396,78 @@
           title: 'Выложить свой товар на продажу (+150 баллов)',
           'aria-label': 'Выложить свой товар'
         },
-        h('span', { 'aria-hidden': 'true' }, '+'),
-        h('span', { className: 'header-pill-btn__label' }, 'Продать')
+        h('span', { 'aria-hidden': 'true', style: { fontSize: '1.1rem', lineHeight: 1 } }, '+'),
+        h('span', { className: 'header-pill-btn__sell-text' }, 'Продать')
       ),
       h(
         'button',
         {
           type: 'button',
-          className: 'header-pill-btn',
+          className: 'header-pill-btn header-pill-btn--icon',
           onClick: () => window.dispatchEvent(new CustomEvent('kv:open-messenger')),
           title: 'Чаты с продавцами и покупателями',
           'aria-label': `Чаты (${chatUnread})`
         },
         h('span', { 'aria-hidden': 'true' }, '💬'),
         chatUnread > 0
-          ? h('span', { className: 'header-pill-btn__badge header-pill-btn__badge--chat' }, String(chatUnread))
+          ? h('span', { className: 'header-pill-btn__dot header-pill-btn__badge--chat' }, String(chatUnread))
           : null
       ),
       h(
         'button',
         {
           type: 'button',
-          className: 'header-pill-btn',
+          className: 'header-pill-btn header-pill-btn--icon',
           onClick: () => store.openDrawer('notifications'),
           title: 'Уведомления: скидки, новинки, покупки',
           'aria-label': `Уведомления (${unreadNotifs})`
         },
         h('span', { 'aria-hidden': 'true' }, '🔔'),
         unreadNotifs > 0
-          ? h('span', { className: 'header-pill-btn__badge header-pill-btn__badge--notif' }, String(unreadNotifs))
+          ? h('span', { className: 'header-pill-btn__dot header-pill-btn__badge--notif' }, String(unreadNotifs))
           : null
       ),
       h(
         'button',
         {
           type: 'button',
-          className: 'header-pill-btn',
+          className: 'header-pill-btn header-pill-btn--icon',
           onClick: () => store.openDrawer('compare'),
           title: 'Сравнение товаров',
           'aria-label': `Сравнение (${compareCount})`
         },
         h('span', { 'aria-hidden': 'true' }, '⇄'),
-        h('span', { className: 'header-pill-btn__badge header-pill-btn__badge--compare' }, String(compareCount))
+        compareCount > 0
+          ? h('span', { className: 'header-pill-btn__dot header-pill-btn__badge--compare' }, String(compareCount))
+          : null
       ),
       h(
         'button',
         {
           type: 'button',
-          className: 'header-pill-btn',
+          className: 'header-pill-btn header-pill-btn--icon',
           onClick: () => store.openDrawer('favorites'),
           title: 'Избранное',
           'aria-label': `Избранное (${favCount})`
         },
         h('span', { 'aria-hidden': 'true' }, '♥'),
-        h('span', { className: 'header-pill-btn__badge header-pill-btn__badge--fav' }, String(favCount))
+        favCount > 0
+          ? h('span', { className: 'header-pill-btn__dot header-pill-btn__badge--fav' }, String(favCount))
+          : null
       ),
       h(
         'button',
         {
           type: 'button',
-          className: 'header-pill-btn',
+          className: 'header-pill-btn header-pill-btn--icon',
           onClick: () => store.openDrawer('cart'),
           title: 'Корзина',
           'aria-label': `Корзина (${totalItems})`
         },
         h('span', { 'aria-hidden': 'true' }, '🛒'),
-        h('span', { className: 'header-pill-btn__badge' }, String(totalItems))
+        totalItems > 0
+          ? h('span', { className: 'header-pill-btn__dot' }, String(totalItems))
+          : null
       ),
       h(
         'button',
